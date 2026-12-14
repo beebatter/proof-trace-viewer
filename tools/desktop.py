@@ -36,7 +36,7 @@ def main():
                     runtime.register(problem)
                     send(added=problem.key)
                 except (KeyError, ValueError, TypeError, OSError) as exc:
-                    send(error=f"无法添加题目。{exc}")
+                    send(error=f"Could not add the problem: {exc}")
         finally:
             httpd.shutdown()
             worker.join()

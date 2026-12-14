@@ -1,13 +1,13 @@
 # Proof Trace
 
-**Quick start:** Download `Proof-Trace.html` from [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/tag/v1.0.0rc14) and open it locally. No solver is needed to explore the bundled runs. In **Examples**, choose **PUZ047-1 → Compare**. The first-split card compares two traces with compatible selection events; iProver selections and Vampire activations retain their separate timelines.
+**Quick start:** Download `Proof-Trace.html` from [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/tag/v1.0.0rc15) and open it locally. No solver is needed to explore the bundled runs. In **Examples**, choose **PUZ047-1 → Compare**. The first-split card compares two traces with compatible selection events; iProver selections and Vampire activations retain their separate timelines.
 
 Proof Trace is an independent viewer, not an official iProver distribution or a proof checker. See the [recording notice](../examples/recordings/NOTICE.md) for sample provenance and attribution.
 
 
 [Growth, decisions and proof dependencies](exploration.md) · [Large traces and recovery](scale.md) · [Browser history storage](history.md#browser-history-storage) · [Platform checks](platforms.md)
 
-[中文](../README.md) · [Semantic diagrams](semantics.md) · [Protocol](protocol.md) · [Contributing](../CONTRIBUTING.md) · [MIT](../LICENSE)
+[中文](README.zh-CN.md) · [Semantic diagrams](semantics.md) · [Protocol](protocol.md) · [Contributing](../CONTRIBUTING.md) · [MIT](../LICENSE)
 
 For a live run, install the wheel and put interactive `iproveropt` or `vampire` on PATH. Run `prooftrace workbench --open`, select a prover and click a title or **Start run**. The viewer follows a new process and saves its events locally. **Compare with Vampire** launches a second run. The last result opens the corresponding local run. Replay and the Space shortcut never start another provider. Counts and ticks open recordings. See [registering inputs, the adapter contract and the HTTP API](workbench.md#english).
 

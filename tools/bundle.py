@@ -28,7 +28,8 @@ prooftrace/event.schema.json prooftrace/producer.py prooftrace/adapters/interact
 tests/protocol_cases.json tests/test_protocol.py tests/test_producer.py tests/test_interactive.py
 tools/protocol_check.py tools/interaction_check.py docs/producer.md docs/live.md
 LICENSE README.md CONTRIBUTING.md pyproject.toml .gitignore .github/workflows/tests.yml
-docs/protocol.md docs/README.en.md schema/event.schema.json tools/bundle.py
+docs/protocol.md docs/README.en.md docs/README.zh-CN.md
+docs/screenshots/problem-gallery.png docs/screenshots/iprover-replay.png docs/screenshots/proof-comparison.png docs/screenshots/first-divergence-en.png schema/event.schema.json tools/bundle.py
 examples/path.p examples/garden.p examples/producer.py examples/path-vampire.jsonl
 examples/path-iprover.jsonl examples/path-tstp.jsonl
 prooftrace/__init__.py prooftrace/__main__.py prooftrace/protocol.py prooftrace/server.py
@@ -74,7 +75,7 @@ def main():
     files = release_files()
     output.mkdir(exist_ok=True, parents=True)
     (output / "Proof-Trace.html").write_text(offline(), encoding="utf-8")
-    name = "proof-trace-viewer-1.0.0rc14"
+    name = "proof-trace-viewer-1.0.0rc15"
     with ZipFile(output / f"{name}.zip", "w", compression=ZIP_DEFLATED) as z:
         for rel in files:
             path = BASE / rel

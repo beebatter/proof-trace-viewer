@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-stream="off">
+<html lang="en" data-stream="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Proof Trace · 证明过程可视化</title>
+<title>Proof Trace · Visual proof explorer</title>
 <link rel="stylesheet" href="viewer.css">
 <link rel="stylesheet" href="turns.css">
 <script defer src="formulakey.js"></script>
@@ -61,13 +61,13 @@ Proof Trace</div>
 <button id="examples" class="bare" hidden></button>
 <button id="experiments" class="bare" aria-haspopup="dialog"></button>
 <button id="library"></button>
-<button id="lang" class="bare">EN</button>
+<button id="lang" class="bare" aria-label="中文版">中文</button>
 <button id="guide" class="bare"></button>
 <button id="open"></button>
 <input type="file" id="file" hidden multiple>
 </nav></header>
 <main>
-<p id="startup" role="status">正在载入。如果页面没有展开，请刷新或打开完整的 Proof-Trace.html。 · Loading. If this persists, reload or open the standalone viewer.</p>
+<p id="startup" role="status">Loading. If this persists, reload or open the standalone viewer.</p>
 <div id="alert" role="alert" hidden></div>
 <div id="loading" role="status" hidden><span id="progressNote"></span><progress id="progress" max="1"></progress><button id="cancel"></button></div>
 <section id="empty" hidden>
@@ -130,7 +130,7 @@ Proof Trace</div>
 </div>
 <section id="pair" hidden></section>
 </div>
-<footer><span>Proof Trace · v1.0.0rc14 · MIT</span><span id="local"></span><a hidden id="study"></a></footer>
+<footer><span>Proof Trace · v1.0.0rc15 · MIT</span><span id="local"></span><a hidden id="study"></a></footer>
 </main>
 <dialog id="example-picker" aria-labelledby="gallery-title"></dialog>
 <dialog id="lab" aria-labelledby="lab-title"></dialog>

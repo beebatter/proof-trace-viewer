@@ -12,7 +12,15 @@ function button(label, action, cls = "") {
   b.onclick = action;
   return b;
 }
-let en = new URLSearchParams(location.search).get("lang") === "en";
+const languageKey="prooftrace.language";
+const languageCode=value=>value==="en"?"en":/^zh(?:-cn)?$/i.test(value||"")?"zh":null;
+function initialLanguage() {
+  const explicit=languageCode(new URLSearchParams(location.search).get("lang"));
+  if(explicit)return explicit;
+  try{return languageCode(localStorage.getItem(languageKey))||"en";}
+  catch(_){return "en";}
+}
+let en=initialLanguage()==="en";
 const t = (zh, english) => en ? english : zh;
 const roles = () => ({
   input:t("已知","Given"), goal:t("目标 / 假设","Goal / assumption"),
@@ -532,7 +540,7 @@ function change(r,{initial=false,step}={}) {
     // Only change the URL on an explicit switch. Preserve the initial deep link.
     if(!initial && (window.PTWorkbench||runtime) && (current?.source||r?.source) && location.protocol!=="file:") {
       const url=new URL(location.href);
-      url.search=new URLSearchParams({...(r?.source?{run_id:r.source}:{}),...(en?{lang:"en"}:{})});
+      url.search=new URLSearchParams({...(r?.source?{run_id:r.source}:{}),lang:en?"en":"zh"});
       history.replaceState(null,"",url);
     }
   }
@@ -1298,7 +1306,18 @@ function language() {
   ]) instructions.append(make("h3","",title),make("p","",desc),make("pre","",cmd));
   instructions.append(make("p","note",t("端口占用时加 --port 8775。命令需要 Python 3.10 或更高版本。","Use --port 8775 if busy. Requires Python 3.10+.")));
 }
-$("lang").onclick=()=>{en=!en;language();render();};
+$("lang").onclick=()=>{
+  en=!en;
+  const lang=en?"en":"zh";
+  try{localStorage.setItem(languageKey,lang);}catch(_){}
+  // Preserve run, view and match parameters. File URLs may reject history edits.
+  try{
+    const url=new URL(location.href);
+    url.searchParams.set("lang",lang);
+    history.replaceState(null,"",url);
+  }catch(_){}
+  language();render();
+};
 $("compare").onclick=()=>{
   if(!current||peers(current).length<2)return;
   stop();
@@ -1459,7 +1478,7 @@ function openPair(a,b){
   if(runtime&&a.source&&b.source&&sources.get(a.source)?.input_sha256&&
       sources.get(a.source).input_sha256===sources.get(b.source)?.input_sha256){
     const url=new URL(location.href);
-    url.search=new URLSearchParams({run_id:a.source,against:b.source,match:matchMode,...(en?{lang:"en"}:{})});
+    url.search=new URLSearchParams({run_id:a.source,against:b.source,match:matchMode,lang:en?"en":"zh"});
     history.replaceState(null,"",url);
   }
   render();

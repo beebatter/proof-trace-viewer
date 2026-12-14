@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prooftrace-viewer"
-version = "1.0.0rc14"
+version = "1.0.0rc15"
 description = "Watch and replay automated theorem prover searches in a local web viewer"
 readme = "README.md"
 authors = [{ name = "Proof Trace contributors" }]

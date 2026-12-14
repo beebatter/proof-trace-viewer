@@ -63,7 +63,7 @@ def check(page, folder):
         expect(loc("#decisions .step")).to_have_count(0)
 
     for key in ["z3", "transit", "owl", "timeout"]:
-        page.goto(view + "?demo=" + key)
+        page.goto(view + "?lang=zh&demo=" + key)
         loc("#evidence-switch").click()
         for width in [320, 555, 1360]:
             page.set_viewport_size({"width": width, "height": 810})
@@ -166,13 +166,13 @@ def check(page, folder):
         thread = Thread(target=app.serve_forever,daemon=True)
         thread.start()
         try:
-            page.goto(f"http://127.0.0.1:{app.server_port}/?demo=z3")
+            page.goto(f"http://127.0.0.1:{app.server_port}/?demo=z3&lang=zh")
             loc("#evidence-switch").click()
             assert not errors, errors
             contradiction()
             new = share("from_browser.html")
             assert "8773/example.html" not in new.read_text(encoding="utf-8")
-            page.goto(new.as_uri())
+            page.goto(new.as_uri()+"?lang=zh")
             loc("#evidence-switch").click()
             contradiction()
             expect(loc("#study")).to_be_hidden()

@@ -63,7 +63,7 @@ def run(browser, base):
     page.on("pageerror",lambda err:errors.append(str(err)))
     page.on("request",lambda req:posts.append((req.url,req.post_data)) if req.method=="POST" else None)
     with hosting(runtime) as url:
-        page.goto(url+"?view=examples&problem=never-run&engine=one")
+        page.goto(url+"?view=examples&lang=zh&problem=never-run&engine=one")
         expect(q(".eg-engine")).to_be_visible()
         expect(q(".eg-row .eg-go")).to_have_count(len(list(public_problems())))
         expect(q(".eg-row .eg-go").first).to_have_text("开始运行")
@@ -158,7 +158,7 @@ def run(browser, base):
         assert invocations[-1]==(custom.key,custom.content)
         assert len(runtime.recent())==4 and len(posts)==5
     with hosting(Runtime(records,[])) as url:
-        page.goto(url+"?"+pair)
+        page.goto(url+"?lang=zh&"+pair)
         expect(q(".xp-proof strong")).to_be_visible()
         q("#examples").click()
         expect(q(".eg-engine")).to_have_count(0)
@@ -191,7 +191,7 @@ def verdicts(browser,base):
     page.on("pageerror",lambda error:errors.append(str(error)))
     q=page.locator
     with hosting(Runtime(records,[one])) as url:
-        page.goto(url+"?view=examples")
+        page.goto(url+"?view=examples&lang=zh")
         saved=[]
         for i,(status,label) in enumerate(cases):
             if i==0:q(".eg-row .eg-go").first.click()
@@ -211,7 +211,7 @@ def verdicts(browser,base):
             badge.click()
             expect(q("#outcome")).to_have_text("证明结果 · "+label)
             assert calls==[choice.key]*(i+1)
-        page.goto(url+"?run_id="+saved[0])
+        page.goto(url+"?lang=zh&run_id="+saved[0])
         expect(q("#outcome")).to_contain_text(cases[0][1])
         q("#examples").click()
         expect(q(".eg-row .eg-result").first).to_have_attribute("data-run",saved[-1])
@@ -220,7 +220,7 @@ def verdicts(browser,base):
         expect(q(".eg-row .eg-go").first).to_have_text("Start run")
     changed=Problem(choice.key,b"cnf(other,axiom,q).")
     with hosting(Runtime(records,[one],[changed])) as url:
-        page.goto(url+"?view=examples")
+        page.goto(url+"?view=examples&lang=zh")
         expect(q(".eg-engine")).to_be_visible()
         expect(q(".eg-row .eg-go")).to_have_count(0)
         expect(q(".eg-result[data-run]")).to_have_count(0)
@@ -236,7 +236,7 @@ def verdicts(browser,base):
               {type:"finish",status:"timeout"}
             ],true,{after:5,last_seq:5,status:"finished"})
         }""")
-        page.goto(url+"?run_id=archive")
+        page.goto(url+"?lang=zh&run_id=archive")
         expect(q("#outcome")).to_have_text("证明结果 · 超时")
         expect(q("#sources option:checked")).to_contain_text("超时")
         expect(q("#play")).to_have_attribute("data-action","replay")

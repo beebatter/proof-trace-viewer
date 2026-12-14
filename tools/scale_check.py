@@ -20,7 +20,7 @@ def check(page, folder):
     def view(records, query=""):
         file=folder/"report.html"
         file.write_text(offline(records,compress=True),encoding="utf-8")
-        page.goto(file.as_uri()+query)
+        page.goto(file.as_uri()+("?lang=zh&"+query.lstrip("?") if query else "?lang=zh"))
         page.locator("#evidence-switch").click()
         q("#scales[data-ready]").wait_for()
     def level(name):

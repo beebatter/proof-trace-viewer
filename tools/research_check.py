@@ -39,7 +39,7 @@ def check(page,folder):
     def visit(series):
         target=folder/"trace.html"
         target.write_text(offline(series,compress=True),encoding="utf-8")
-        page.goto(target.as_uri())
+        page.goto(target.as_uri()+"?lang=zh")
         page.locator("#evidence-switch").click()
         locate(".sm-title").wait_for()
     def download(selector):

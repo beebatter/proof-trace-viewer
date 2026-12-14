@@ -38,32 +38,32 @@ final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDel
             return menu
         }
         let app = group("Proof Trace")
-        app.addItem(withTitle:"关于 Proof Trace", action:#selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent:"")
+        app.addItem(withTitle:"About Proof Trace", action:#selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent:"")
         app.addItem(.separator())
-        app.addItem(withTitle:"隐藏 Proof Trace", action:#selector(NSApplication.hide(_:)), keyEquivalent:"h")
-        app.addItem(withTitle:"退出 Proof Trace", action:#selector(NSApplication.terminate(_:)), keyEquivalent:"q")
-        let file = group("工作台")
+        app.addItem(withTitle:"Hide Proof Trace", action:#selector(NSApplication.hide(_:)), keyEquivalent:"h")
+        app.addItem(withTitle:"Quit Proof Trace", action:#selector(NSApplication.terminate(_:)), keyEquivalent:"q")
+        let file = group("Workbench")
         for (title, action, key) in [
-            ("选择题目", #selector(home), "1"),
-            ("添加本机题目…", #selector(addProblem), "o"),
-            ("在浏览器中打开", #selector(openBrowser), "b"),
-            ("显示运行记录文件夹", #selector(history), "j"),
-            ("刷新", #selector(reloadPage), "r")
+            ("Choose a Problem", #selector(home), "1"),
+            ("Add Local Problem…", #selector(addProblem), "o"),
+            ("Open in Browser", #selector(openBrowser), "b"),
+            ("Show Run History Folder", #selector(history), "j"),
+            ("Reload", #selector(reloadPage), "r")
         ] {
             file.addItem(withTitle:title, action:action, keyEquivalent:key).target = self
         }
-        let edit = group("编辑")
-        for (word, action, key) in [("撤销","undo:","z"), ("剪切","cut:","x"), ("复制","copy:","c"),
-                                    ("粘贴","paste:","v"), ("全选","selectAll:","a")] {
+        let edit = group("Edit")
+        for (word, action, key) in [("Undo","undo:","z"), ("Cut","cut:","x"), ("Copy","copy:","c"),
+                                    ("Paste","paste:","v"), ("Select All","selectAll:","a")] {
             edit.addItem(withTitle:word, action:Selector(action), keyEquivalent:key)
         }
-        let win = group("窗口")
-        win.addItem(withTitle:"最小化", action:#selector(NSWindow.performMiniaturize(_:)), keyEquivalent:"m")
-        win.addItem(withTitle:"关闭", action:#selector(NSWindow.performClose(_:)), keyEquivalent:"w")
+        let win = group("Window")
+        win.addItem(withTitle:"Minimize", action:#selector(NSWindow.performMiniaturize(_:)), keyEquivalent:"m")
+        win.addItem(withTitle:"Close", action:#selector(NSWindow.performClose(_:)), keyEquivalent:"w")
         NSApp.mainMenu = main
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
-        web.loadHTMLString("<style>body{font:16px -apple-system;background:#f1f4f8;color:#234d91;text-align:center;margin-top:20vh}</style>正在启动 Proof Trace…",baseURL:nil)
+        web.loadHTMLString("<style>body{font:16px -apple-system;background:#f1f4f8;color:#234d91;text-align:center;margin-top:20vh}</style>Starting Proof Trace…",baseURL:nil)
         start()
     }
 
@@ -86,7 +86,7 @@ final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDel
         process.terminationHandler = { [weak self] p in
             DispatchQueue.main.async {
                 if let desk = self, !desk.quitting {
-                    desk.message("本机服务已退出（\(p.terminationStatus)）。请重新打开应用。")
+                    desk.message("The local service exited (\(p.terminationStatus)). Reopen the app to start it again.")
                     NSApp.terminate(nil)
                 }
             }
@@ -123,8 +123,8 @@ final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDel
     @objc func addProblem() {
         guard process.isRunning, base != nil else {return}
         let panel = NSOpenPanel()
-        panel.title = "添加自包含的 TPTP 题目"
-        panel.message = "仅选择可信的 .p 或 .tptp 文件。文件名用字母、数字、点、加减号或下划线。"
+        panel.title = "Add a Self-Contained TPTP Problem"
+        panel.message = "Only select trusted .p or .tptp files. Use letters, numbers, dots, plus signs, hyphens, or underscores in filenames."
         panel.allowedContentTypes = ["p","tptp"].compactMap{UTType(filenameExtension:$0)}
         panel.allowsMultipleSelection = false
         if panel.runModal() == .OK, let url = panel.url {
@@ -164,7 +164,7 @@ final class Desk: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDel
             } else {
                 self.downloads.removeValue(forKey:ObjectIdentifier(download))
                 completionHandler(nil)
-                if result == .OK {self.message("请用新文件名保存，已有文件未改动。")}
+                if result == .OK {self.message("Choose a new filename. The existing file was not changed.")}
             }
         }
     }

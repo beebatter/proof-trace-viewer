@@ -55,7 +55,7 @@ def check(page, url, folder):
         page.on("request", lambda req: errors.append(req.url) if req.url.startswith("http") else None)
     page.set_default_timeout(10000)
     page.set_viewport_size(dict(width=1350, height=920))
-    page.goto(url + "?view=examples")
+    page.goto(url + "?view=examples&lang=zh")
     expect(q(".eg-row")).to_have_count(len(cases))
     expect(q("#session")).to_be_hidden()
     expect(q("#gallery")).to_be_visible()
