@@ -1,0 +1,10 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Z3","problem":"speed >= 75 ∧ speed <= 60","mode":"proof","selection":"none","x-version":"5.5.0"}
+{"type":"node","id":"z1","rule":"th-lemma","role":"derived","formula":"(or (not (<= speed 60)) (not (>= speed 75)))","parents":[]}
+{"type":"node","id":"z2","rule":"asserted","role":"input","formula":"(>= speed 75)","parents":[]}
+{"type":"node","id":"z3","rule":"rewrite","role":"derived","formula":"(= (>= speed 75) (>= speed 75))","parents":[]}
+{"type":"node","id":"z4","rule":"mp","role":"derived","formula":"(>= speed 75)","parents":["z2","z3"]}
+{"type":"node","id":"z5","rule":"asserted","role":"input","formula":"(<= speed 60)","parents":[]}
+{"type":"node","id":"z6","rule":"rewrite","role":"derived","formula":"(= (<= speed 60) (<= speed 60))","parents":[]}
+{"type":"node","id":"z7","rule":"mp","role":"derived","formula":"(<= speed 60)","parents":["z5","z6"]}
+{"type":"node","id":"z8","rule":"unit-resolution","role":"contradiction","formula":"false","parents":["z1","z4","z7"]}
+{"type":"finish","status":"unsatisfiable","root":"z8","detail":"Z3 · unsat"}

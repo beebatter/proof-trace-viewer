@@ -1,0 +1,31 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"GRP005-1","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"984cf8cc04172c36e96e391d41a088be74eb1ebcf9141ee82c2f1f8ca67ff331","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"product(identity,X0,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.91}
+{"type":"node","id":"2","formula":"product(X0,identity,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.036}
+{"type":"node","id":"3","formula":"product(X0,inverse(X0),identity)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.083}
+{"type":"node","id":"4","formula":"product(inverse(X0),X0,identity)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.118}
+{"type":"node","id":"5","formula":"an_element(a)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.148}
+{"type":"node","id":"6","formula":"~an_element(X0) | ~an_element(X1) | ~product(X0,inverse(X1),X2) | an_element(X2)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.175}
+{"type":"node","id":"7","formula":"~product(X0,X1,X2) | ~product(X1,X3,X4) | ~product(X2,X3,X5) | product(X0,X4,X5)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.207}
+{"type":"node","id":"8","formula":"~product(X0,X1,X2) | ~product(X1,X3,X4) | ~product(X0,X4,X5) | product(X2,X3,X5)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.237}
+{"type":"node","id":"9","formula":"~an_element(identity)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.262}
+{"type":"select","id":"9","step":1,"at_ms":8.319}
+{"type":"select","id":"5","step":2,"at_ms":8.349}
+{"type":"select","id":"1","step":3,"at_ms":8.374}
+{"type":"select","id":"2","step":4,"at_ms":8.396}
+{"type":"select","id":"3","step":5,"at_ms":8.416}
+{"type":"select","id":"4","step":6,"at_ms":8.444}
+{"type":"select","id":"6","step":7,"formula":"~product(X0,inverse(X1),X2) | ~an_element(X1) | ~an_element(X0) | an_element(X2)","at_ms":8.463}
+{"type":"node","id":"10","formula":"~an_element(X0) | ~an_element(identity) | an_element(inverse(X0))","rule":"resolution","parents":["6","1"],"role":"derived","at_ms":8.512}
+{"type":"node","id":"11","formula":"~an_element(X0) | ~an_element(X0) | an_element(identity)","rule":"resolution","parents":["6","3"],"role":"derived","at_ms":8.551}
+{"type":"node","id":"12","formula":"~an_element(X0) | ~an_element(inverse(inverse(X0))) | an_element(identity)","rule":"resolution","parents":["6","4"],"role":"derived","at_ms":8.583}
+{"type":"node","id":"13","formula":"~an_element(X0) | an_element(identity)","rule":"duplicate literal removal","parents":["11"],"role":"derived","at_ms":8.611}
+{"type":"node","id":"14","formula":"~an_element(X0) | ~an_element(inverse(inverse(X0)))","rule":"forward subsumption resolution","parents":["12","9"],"role":"derived","at_ms":8.64}
+{"type":"node","id":"15","formula":"~an_element(X0)","rule":"forward subsumption resolution","parents":["13","9"],"role":"derived","at_ms":8.669}
+{"type":"select","id":"7","step":8,"formula":"~product(X2,X3,X5) | ~product(X1,X3,X4) | ~product(X0,X1,X2) | product(X0,X4,X5)","at_ms":8.704}
+{"type":"node","id":"16","formula":"~product(X0,X1,X2) | ~product(X3,X0,identity) | product(X3,X2,X1)","rule":"resolution","parents":["7","1"],"role":"derived","at_ms":8.74}
+{"type":"node","id":"17","formula":"~product(X0,identity,X1) | ~product(X2,X0,X3) | product(X2,X1,X3)","rule":"resolution","parents":["7","2"],"role":"derived","at_ms":8.767}
+{"type":"node","id":"18","formula":"~product(X0,inverse(X1),X2) | ~product(X3,X0,X1) | product(X3,X2,identity)","rule":"resolution","parents":["7","3"],"role":"derived","at_ms":8.795}
+{"type":"node","id":"19","formula":"~product(X0,X1,X2) | ~product(X3,X0,inverse(X1)) | product(X3,X2,identity)","rule":"resolution","parents":["7","4"],"role":"derived","at_ms":8.821}
+{"type":"select","id":"15","step":9,"at_ms":8.871}
+{"type":"node","id":"20","formula":"$false","rule":"resolution","parents":["15","5"],"role":"contradiction","at_ms":8.892}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"20","at_ms":9.147}

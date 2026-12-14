@@ -1,0 +1,26 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"SET045-5","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"72d93daf7d66ecf4b39f333eefe1a566af19e8119593feb536d2935218ea951d","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"~element(X0,f(X1)) | element(X0,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.791}
+{"type":"node","id":"2","formula":"~element(X0,f(X1)) | ~element(X0,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.913}
+{"type":"node","id":"3","formula":"~element(X0,X1) | element(X0,X0) | element(X0,f(X1))","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.963}
+{"type":"node","id":"4","formula":"element(X0,a)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.001}
+{"type":"select","id":"4","step":1,"at_ms":8.05}
+{"type":"select","id":"1","step":2,"at_ms":8.084}
+{"type":"select","id":"2","step":3,"at_ms":8.112}
+{"type":"select","id":"3","step":4,"at_ms":8.136}
+{"type":"node","id":"5","formula":"element(X0,X0) | element(X0,f(a))","rule":"resolution","parents":["3","4"],"role":"derived","at_ms":8.157}
+{"type":"select","id":"5","step":5,"at_ms":8.203}
+{"type":"node","id":"6","formula":"element(f(X0),f(a)) | ~element(f(X0),f(X0))","rule":"resolution","parents":["5","2"],"role":"derived","at_ms":8.226}
+{"type":"node","id":"7","formula":"element(f(X0),f(a)) | element(f(X0),X0)","rule":"resolution","parents":["5","1"],"role":"derived","at_ms":8.256}
+{"type":"node","id":"8","formula":"element(X0,f(a)) | element(X0,X0) | element(X0,f(X0))","rule":"resolution","parents":["5","3"],"role":"derived","at_ms":8.282}
+{"type":"node","id":"9","formula":"element(X0,X0) | ~element(X0,X0)","rule":"resolution","parents":["5","2"],"role":"derived","at_ms":8.307}
+{"type":"node","id":"10","formula":"element(X0,X0) | element(X0,a)","rule":"resolution","parents":["5","1"],"role":"derived","at_ms":8.332}
+{"type":"node","id":"11","formula":"element(X0,X0) | element(X0,X0) | element(X0,f(f(a)))","rule":"resolution","parents":["5","3"],"role":"derived","at_ms":8.358}
+{"type":"node","id":"12","formula":"element(f(a),f(a))","rule":"factoring","parents":["5"],"role":"derived","at_ms":8.383}
+{"type":"node","id":"13","formula":"element(X0,X0) | element(X0,f(f(a)))","rule":"duplicate literal removal","parents":["11"],"role":"derived","at_ms":8.409}
+{"type":"node","id":"14","formula":"element(f(X0),f(a))","rule":"forward subsumption resolution","parents":["6","5"],"role":"derived","at_ms":8.451}
+{"type":"select","id":"12","step":6,"at_ms":8.481}
+{"type":"node","id":"15","formula":"~element(f(a),f(a))","rule":"resolution","parents":["12","2"],"role":"derived","at_ms":8.502}
+{"type":"node","id":"16","formula":"element(f(a),a)","rule":"resolution","parents":["12","1"],"role":"derived","at_ms":8.527}
+{"type":"node","id":"17","formula":"element(f(a),f(a)) | element(f(a),f(f(a)))","rule":"resolution","parents":["12","3"],"role":"derived","at_ms":8.55}
+{"type":"node","id":"18","formula":"$false","rule":"forward subsumption resolution","parents":["15","12"],"role":"contradiction","at_ms":8.574}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"18","at_ms":8.81}

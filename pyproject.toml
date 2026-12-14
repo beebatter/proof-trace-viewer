@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prooftrace-viewer"
+version = "1.0.0rc14"
+description = "Watch and replay automated theorem prover searches in a local web viewer"
+readme = "README.md"
+authors = [{ name = "Proof Trace contributors" }]
+license = "MIT"
+license-files = ["LICENSE", "examples/recordings/NOTICE.md"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+prooftrace = "prooftrace.__main__:main"
+
+[tool.setuptools]
+packages = ["prooftrace", "prooftrace.adapters"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+prooftrace = ["event.schema.json", "problems.json", "web/index.html", "web/*.css", "web/*.js"]

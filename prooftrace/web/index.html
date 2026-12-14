@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" data-stream="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Proof Trace · 证明过程可视化</title>
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="turns.css">
+<script defer src="formulakey.js"></script>
+<script defer src="checksum.js"></script>
+<script defer src="audit.js"></script>
+<script defer src="experiments.js"></script>
+<script defer src="turns.js"></script>
+<script defer src="turnview.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="imports.js"></script>
+<script defer src="reading.js"></script>
+<script defer src="atlas.js"></script>
+<link rel="stylesheet" href="lens.css">
+<script defer src="board_profiles.js"></script>
+<script defer src="sem_board.js"></script>
+<script defer src="sem_math.js"></script>
+<script defer src="sem_relations.js"></script>
+<script defer src="sem_chain.js"></script>
+<script defer src="sem_struct.js"></script>
+<script defer src="semantics.js"></script>
+<script defer src="figure.js"></script>
+<script defer src="lens.js"></script>
+<link rel="stylesheet" href="research.css">
+<script defer src="profile.js"></script>
+<script defer src="evolution.js"></script>
+<script defer src="research.js"></script>
+<link rel="stylesheet" href="micro.css">
+<link rel="stylesheet" href="scales.css">
+<link rel="stylesheet" href="desk.css">
+<script defer src="micro.js"></script>
+<script defer src="space.js"></script>
+<script defer src="scales.js"></script>
+<script defer src="sessions.js"></script>
+<script defer src="archive.js"></script>
+<script defer src="stream.js"></script>
+<script defer src="tier.js"></script>
+<script defer src="transport.js"></script>
+<script defer src="observer.js"></script>
+<link rel="stylesheet" href="contribution.css">
+<script defer src="contribution.js"></script>
+<link rel="stylesheet" href="experiments.css">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="gallery.js"></script>
+<script defer src="runtime.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2449c9"/><path d="M10 10 26 18 10 26" fill="none" stroke="white" stroke-width="2.3"/><g fill="#fff"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="26" r="3.5"/></g><circle cx="26" cy="18" r="4.5" fill="#71f2cc"/></svg>
+Proof Trace</div>
+<select id="sources" hidden></select>
+<div class="grow"></div>
+<button id="examples" class="bare" hidden></button>
+<button id="experiments" class="bare" aria-haspopup="dialog"></button>
+<button id="library"></button>
+<button id="lang" class="bare">EN</button>
+<button id="guide" class="bare"></button>
+<button id="open"></button>
+<input type="file" id="file" hidden multiple>
+</nav></header>
+<main>
+<p id="startup" role="status">正在载入。如果页面没有展开，请刷新或打开完整的 Proof-Trace.html。 · Loading. If this persists, reload or open the standalone viewer.</p>
+<div id="alert" role="alert" hidden></div>
+<div id="loading" role="status" hidden><span id="progressNote"></span><progress id="progress" max="1"></progress><button id="cancel"></button></div>
+<section id="empty" hidden>
+<button id="drop-file"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V6h14l5 5h13v9M8 29v12h32V29M24 34V16m-7 7 7-7 7 7"/></svg>
+<strong id="drop-title"></strong><span>JSONL · TSTP · JSON · CSV · GZIP</span></button>
+<button id="resume-history" hidden></button>
+<section id="gallery" hidden></section>
+</section>
+<div id="session" hidden>
+<div class="intro">
+<div class="identity"><span id="caption"></span><h1 id="title"></h1><span id="outcome" role="status" aria-live="polite" aria-atomic="true"></span><button id="coverage" class="bare" aria-haspopup="dialog"></button><small id="history-info" hidden></small></div>
+<div class="switches"><div id="tabs" class="row"></div><button id="compare"></button></div>
+</div>
+
+
+<div id="native-run" hidden></div>
+<div id="quality" role="status" hidden></div>
+<div id="transport" role="group" hidden>
+<button id="play" type="button" aria-keyshortcuts="Space" class="sc-play"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M5 3L17 10 5 17Z"/></svg><span></span></button>
+<button id="replay" type="button" hidden><span></span></button>
+<button id="prev" class="sc-prev" type="button"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4 4H6V16H4Z M16 4L7 10 16 16Z"/></svg></button>
+<label class="sequence"><span id="unit"></span><input type="number" min="1" class="sc-index" id="position" inputmode="numeric"><span id="length"></span></label>
+<button id="next" class="sc-next" type="button"><svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M14 4H16V16H14Z M4 4L13 10 4 16Z"/></svg></button>
+<select id="rate"><option value="2500">0.5×</option><option value="1250" selected>1×</option><option value="625">2×</option><option value="250">5×</option></select>
+<input type="range" min="1" id="scrub" class="sc-range">
+<output id="stamp" for="scrub"></output>
+<button id="last" type="button"></button>
+</div>
+<section id="scales" class="card" hidden></section>
+<section id="contribution" class="card" hidden></section>
+<section id="rs-overview" class="rs card" hidden></section>
+<div id="desk-actions">
+<button id="evidence-switch" aria-controls="inspection" aria-expanded="false"></button>
+<button id="find-choice" aria-haspopup="dialog" hidden></button>
+<button id="exports" aria-haspopup="dialog"></button>
+<button id="keep-history" hidden aria-pressed="false"></button>
+</div>
+<div id="inspection" hidden>
+<div id="rs-desk"><section id="lens" class="sm-lens" aria-label="Semantic diagram" hidden></section>
+<aside id="rs-rail" class="rs card" hidden></aside></div>
+<section id="work">
+<div class="card map">
+<div class="maphead"><h2 id="graphTitle"></h2><div id="legend"></div></div>
+<div id="bar" class="row">
+<label for="range" id="event-unit"></label><input type="range" id="range" min="0" value="0" max="0"><output id="event-position" for="range"></output>
+</div>
+<div id="stage" aria-live="polite"></div>
+<div id="canvas"></div>
+<div class="mapfoot"><span id="counts"></span><button id="trail" class="bare" hidden></button><button id="mode" class="bare"></button></div>
+</div>
+<aside class="card" id="detail"></aside>
+</section>
+
+<section id="decisions" class="card"></section>
+<section class="card" id="lookup">
+<div class="row"><h2 id="findTitle"></h2><input type="search" id="search"></div>
+<div id="results"></div>
+<details id="audit"><summary></summary><div id="evidence"></div></details>
+</section>
+</div>
+<section id="pair" hidden></section>
+</div>
+<footer><span>Proof Trace · v1.0.0rc14 · MIT</span><span id="local"></span><a hidden id="study"></a></footer>
+</main>
+<dialog id="example-picker" aria-labelledby="gallery-title"></dialog>
+<dialog id="lab" aria-labelledby="lab-title"></dialog>
+<dialog id="exporter" aria-labelledby="export-title">
+<div class="row"><h2 id="export-title"></h2><button id="close-export" class="bare icon">×</button></div>
+<div id="figures"></div><button class="bare" id="save"></button><div id="publish" hidden><button id="share"></button><span id="privacy"></span></div>
+</dialog>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+<div class="row"><h2 id="shelfTitle"></h2><button class="bare icon" id="dismiss">×</button></div>
+<section id="saved-history" hidden></section>
+<div id="catalog"></div>
+</dialog>
+<dialog id="help" aria-labelledby="how"><div class="row"><h2 id="how"></h2><button id="close" class="bare icon">×</button></div><div id="instructions"></div></dialog>
+<noscript>This viewer requires JavaScript.</noscript>
+</body></html>

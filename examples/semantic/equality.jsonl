@@ -1,0 +1,22 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Z3","problem":"a == b ∧ b == c ∧ a != c","mode":"proof","selection":"none","x-version":"5.5.0"}
+{"type":"node","id":"z1","rule":"asserted","role":"input","formula":"(distinct a c)","parents":[]}
+{"type":"node","id":"z2","rule":"rewrite","role":"derived","formula":"(= (distinct a c) (not (= a c)))","parents":[]}
+{"type":"node","id":"z3","rule":"mp","role":"derived","formula":"(not (= a c))","parents":["z1","z2"]}
+{"type":"node","id":"z4","rule":"rewrite","role":"derived","formula":"(= (not (= a c)) (not (= a c)))","parents":[]}
+{"type":"node","id":"z5","rule":"mp","role":"derived","formula":"(not (= a c))","parents":["z3","z4"]}
+{"type":"node","id":"z6","rule":"asserted","role":"input","formula":"(= a b)","parents":[]}
+{"type":"node","id":"z7","rule":"rewrite","role":"derived","formula":"(= (= a b) (= a b))","parents":[]}
+{"type":"node","id":"z8","rule":"mp","role":"derived","formula":"(= a b)","parents":["z6","z7"]}
+{"type":"node","id":"z9","rule":"asserted","role":"input","formula":"(= b c)","parents":[]}
+{"type":"node","id":"z10","rule":"rewrite","role":"derived","formula":"(= (= b c) (= b c))","parents":[]}
+{"type":"node","id":"z11","rule":"mp","role":"derived","formula":"(= b c)","parents":["z9","z10"]}
+{"type":"node","id":"z12","rule":"trans","role":"derived","formula":"(= a c)","parents":["z8","z11"]}
+{"type":"node","id":"z13","rule":"monotonicity","role":"derived","formula":"(= (= a c) (= c c))","parents":["z12"]}
+{"type":"node","id":"z14","rule":"monotonicity","role":"derived","formula":"(= (not (= a c)) (not (= c c)))","parents":["z13"]}
+{"type":"node","id":"z15","rule":"rewrite","role":"derived","formula":"(= (= c c) true)","parents":[]}
+{"type":"node","id":"z16","rule":"monotonicity","role":"derived","formula":"(= (not (= c c)) (not true))","parents":["z15"]}
+{"type":"node","id":"z17","rule":"rewrite","role":"derived","formula":"(= (not true) false)","parents":[]}
+{"type":"node","id":"z18","rule":"trans","role":"derived","formula":"(= (not (= c c)) false)","parents":["z16","z17"]}
+{"type":"node","id":"z19","rule":"trans","role":"derived","formula":"(= (not (= a c)) false)","parents":["z14","z18"]}
+{"type":"node","id":"z20","rule":"mp","role":"contradiction","formula":"false","parents":["z5","z19"]}
+{"type":"finish","status":"unsatisfiable","root":"z20","detail":"Z3 · unsat"}

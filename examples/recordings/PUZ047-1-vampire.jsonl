@@ -1,0 +1,64 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"PUZ047-1","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"160c27e823db7ca3b200f658e3802ef976411294783ca21463f72a4b3ab746d0","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"p(south,south,south,south,start)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":15.992}
+{"type":"node","id":"2","formula":"p(north,north,south,north,go_alone(X0)) | ~p(south,north,south,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.135}
+{"type":"node","id":"3","formula":"p(south,north,south,north,go_alone(X0)) | ~p(north,north,south,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.189}
+{"type":"node","id":"4","formula":"p(north,south,north,south,go_alone(X0)) | ~p(south,south,north,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.227}
+{"type":"node","id":"5","formula":"p(south,south,north,south,go_alone(X0)) | ~p(north,south,north,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.257}
+{"type":"node","id":"6","formula":"p(north,north,south,north,take_wolf(X0)) | ~p(south,south,south,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.286}
+{"type":"node","id":"7","formula":"p(south,south,south,north,take_wolf(X0)) | ~p(north,north,south,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.313}
+{"type":"node","id":"8","formula":"p(north,north,north,south,take_wolf(X0)) | ~p(south,south,north,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.34}
+{"type":"node","id":"9","formula":"p(south,south,north,south,take_wolf(X0)) | ~p(north,north,north,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.364}
+{"type":"node","id":"10","formula":"p(north,X0,north,X1,take_goat(X2)) | ~p(south,X0,south,X1,X2)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.39}
+{"type":"node","id":"11","formula":"p(south,X0,south,X1,take_goat(X2)) | ~p(north,X0,north,X1,X2)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.418}
+{"type":"node","id":"12","formula":"p(north,north,south,north,take_cabbage(X0)) | ~p(south,north,south,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.443}
+{"type":"node","id":"13","formula":"p(south,north,south,south,take_cabbage(X0)) | ~p(north,north,south,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.468}
+{"type":"node","id":"14","formula":"p(north,south,north,north,take_cabbage(X0)) | ~p(south,south,north,south,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.491}
+{"type":"node","id":"15","formula":"p(south,south,north,south,take_cabbage(X0)) | ~p(north,south,north,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.514}
+{"type":"node","id":"16","formula":"~p(north,north,north,north,X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":16.537}
+{"type":"select","id":"1","step":1,"at_ms":16.62}
+{"type":"select","id":"16","step":2,"at_ms":16.649}
+{"type":"select","id":"2","step":3,"at_ms":16.674}
+{"type":"select","id":"3","step":4,"at_ms":16.696}
+{"type":"select","id":"4","step":5,"at_ms":16.715}
+{"type":"select","id":"5","step":6,"at_ms":16.734}
+{"type":"select","id":"6","step":7,"at_ms":16.753}
+{"type":"select","id":"7","step":8,"at_ms":16.772}
+{"type":"select","id":"8","step":9,"at_ms":16.793}
+{"type":"select","id":"9","step":10,"at_ms":16.812}
+{"type":"select","id":"10","step":11,"at_ms":16.832}
+{"type":"node","id":"17","formula":"~p(south,north,south,north,X0)","rule":"resolution","parents":["10","16"],"role":"derived","at_ms":16.852}
+{"type":"select","id":"11","step":12,"at_ms":16.894}
+{"type":"select","id":"17","step":13,"at_ms":16.923}
+{"type":"node","id":"18","formula":"~p(north,north,south,north,X0)","rule":"resolution","parents":["17","3"],"role":"derived","at_ms":16.943}
+{"type":"node","id":"19","formula":"~p(north,north,north,north,X0)","rule":"resolution","parents":["17","11"],"role":"derived","at_ms":16.969}
+{"type":"select","id":"12","step":14,"at_ms":16.998}
+{"type":"select","id":"18","step":15,"at_ms":17.028}
+{"type":"node","id":"20","formula":"~p(south,north,south,north,X0)","rule":"resolution","parents":["18","2"],"role":"derived","at_ms":17.051}
+{"type":"node","id":"21","formula":"~p(south,south,south,north,X0)","rule":"resolution","parents":["18","6"],"role":"derived","at_ms":17.076}
+{"type":"node","id":"22","formula":"~p(south,north,south,south,X0)","rule":"resolution","parents":["18","12"],"role":"derived","at_ms":17.1}
+{"type":"select","id":"13","step":16,"at_ms":17.136}
+{"type":"select","id":"21","step":17,"at_ms":17.156}
+{"type":"node","id":"23","formula":"~p(north,north,south,north,X0)","rule":"resolution","parents":["21","7"],"role":"derived","at_ms":17.175}
+{"type":"node","id":"24","formula":"~p(north,south,north,north,X0)","rule":"resolution","parents":["21","11"],"role":"derived","at_ms":17.198}
+{"type":"select","id":"14","step":18,"at_ms":17.225}
+{"type":"select","id":"22","step":19,"at_ms":17.244}
+{"type":"node","id":"25","formula":"~p(north,north,south,north,X0)","rule":"resolution","parents":["22","13"],"role":"derived","at_ms":17.263}
+{"type":"node","id":"26","formula":"~p(north,north,north,south,X0)","rule":"resolution","parents":["22","11"],"role":"derived","at_ms":17.286}
+{"type":"select","id":"15","step":20,"at_ms":17.312}
+{"type":"select","id":"24","step":21,"at_ms":17.331}
+{"type":"node","id":"27","formula":"~p(south,south,north,south,X0)","rule":"resolution","parents":["24","14"],"role":"derived","at_ms":17.349}
+{"type":"node","id":"28","formula":"~p(south,south,south,north,X0)","rule":"resolution","parents":["24","10"],"role":"derived","at_ms":17.373}
+{"type":"select","id":"26","step":22,"at_ms":17.4}
+{"type":"node","id":"29","formula":"~p(south,south,north,south,X0)","rule":"resolution","parents":["26","8"],"role":"derived","at_ms":17.419}
+{"type":"node","id":"30","formula":"~p(south,north,south,south,X0)","rule":"resolution","parents":["26","10"],"role":"derived","at_ms":17.442}
+{"type":"select","id":"27","step":23,"at_ms":17.465}
+{"type":"node","id":"31","formula":"~p(north,south,north,south,X0)","rule":"resolution","parents":["27","5"],"role":"derived","at_ms":17.49}
+{"type":"node","id":"32","formula":"~p(north,north,north,south,X0)","rule":"resolution","parents":["27","9"],"role":"derived","at_ms":17.512}
+{"type":"node","id":"33","formula":"~p(north,south,north,north,X0)","rule":"resolution","parents":["27","15"],"role":"derived","at_ms":17.535}
+{"type":"select","id":"31","step":24,"at_ms":17.569}
+{"type":"node","id":"34","formula":"~p(south,south,north,south,X0)","rule":"resolution","parents":["31","4"],"role":"derived","at_ms":17.589}
+{"type":"node","id":"35","formula":"~p(south,south,south,south,X0)","rule":"resolution","parents":["31","10"],"role":"derived","at_ms":17.612}
+{"type":"select","id":"35","step":25,"at_ms":17.638}
+{"type":"node","id":"36","formula":"$false","rule":"resolution","parents":["35","1"],"role":"contradiction","at_ms":17.656}
+{"type":"node","id":"37","formula":"~p(north,south,north,south,X0)","rule":"resolution","parents":["35","11"],"role":"derived","at_ms":17.681}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"36","at_ms":18.01}

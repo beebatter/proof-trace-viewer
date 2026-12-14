@@ -1,0 +1,27 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"TOP004-2","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"f798b757afb134c2cf3a1b253d86267bd8970978702138e8a617393a65889004","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"element_of_set(X0,union_of_members(X1)) | ~element_of_set(X0,X2) | ~element_of_collection(X2,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.443}
+{"type":"node","id":"2","formula":"~basis(X0,X1) | equal_sets(union_of_members(X1),X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.628}
+{"type":"node","id":"3","formula":"~basis(X0,X1) | ~element_of_set(X2,X0) | ~element_of_collection(X3,X1) | ~element_of_collection(X4,X1) | ~element_of_set(X2,intersection_of_sets(X3,X4)) | element_of_set(X2,f6(X0,X1,X2,X3,X4))","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.694}
+{"type":"node","id":"4","formula":"~basis(X0,X1) | ~element_of_set(X2,X0) | ~element_of_collection(X3,X1) | ~element_of_collection(X4,X1) | ~element_of_set(X2,intersection_of_sets(X3,X4)) | element_of_collection(f6(X0,X1,X2,X3,X4),X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.745}
+{"type":"node","id":"5","formula":"~basis(X0,X1) | ~element_of_set(X2,X0) | ~element_of_collection(X3,X1) | ~element_of_collection(X4,X1) | ~element_of_set(X2,intersection_of_sets(X3,X4)) | subset_sets(f6(X0,X1,X2,X3,X4),intersection_of_sets(X3,X4))","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.79}
+{"type":"node","id":"6","formula":"~element_of_collection(X0,top_of_basis(X1)) | ~element_of_set(X2,X0) | element_of_set(X2,f10(X1,X0,X2))","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.829}
+{"type":"node","id":"7","formula":"~element_of_collection(X0,top_of_basis(X1)) | ~element_of_set(X2,X0) | element_of_collection(f10(X1,X0,X2),X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.869}
+{"type":"node","id":"8","formula":"~element_of_collection(X0,top_of_basis(X1)) | ~element_of_set(X2,X0) | subset_sets(f10(X1,X0,X2),X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.903}
+{"type":"node","id":"9","formula":"element_of_collection(X0,top_of_basis(X1)) | element_of_set(f11(X1,X0),X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.937}
+{"type":"node","id":"10","formula":"element_of_collection(X0,top_of_basis(X1)) | ~element_of_set(f11(X1,X0),X2) | ~element_of_collection(X2,X1) | ~subset_sets(X2,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.976}
+{"type":"node","id":"11","formula":"~subset_sets(X0,X1) | ~subset_sets(X1,X2) | subset_sets(X0,X2)","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.017}
+{"type":"node","id":"12","formula":"~element_of_set(X0,intersection_of_sets(X1,X2)) | element_of_set(X0,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.054}
+{"type":"node","id":"13","formula":"~element_of_set(X0,intersection_of_sets(X1,X2)) | element_of_set(X0,X2)","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.088}
+{"type":"node","id":"14","formula":"element_of_set(X0,intersection_of_sets(X1,X2)) | ~element_of_set(X0,X1) | ~element_of_set(X0,X2)","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.121}
+{"type":"node","id":"15","formula":"~subset_sets(X0,X1) | ~subset_sets(X2,X3) | subset_sets(intersection_of_sets(X0,X2),intersection_of_sets(X1,X3))","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.156}
+{"type":"node","id":"16","formula":"~equal_sets(X0,X1) | ~element_of_set(X2,X0) | element_of_set(X2,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.237}
+{"type":"node","id":"17","formula":"equal_sets(intersection_of_sets(X0,X1),intersection_of_sets(X1,X0))","rule":"input(axiom)","parents":[],"role":"input","at_ms":11.37}
+{"type":"node","id":"18","formula":"basis(cx,f)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":11.44}
+{"type":"node","id":"19","formula":"element_of_collection(X0,top_of_basis(f))","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":11.493}
+{"type":"node","id":"20","formula":"element_of_collection(X0,top_of_basis(f))","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":11.532}
+{"type":"node","id":"21","formula":"~element_of_collection(intersection_of_sets(X0,X1),top_of_basis(f))","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":11.566}
+{"type":"select","id":"18","step":1,"at_ms":11.703}
+{"type":"select","id":"20","step":2,"at_ms":11.747}
+{"type":"select","id":"21","step":3,"at_ms":11.784}
+{"type":"node","id":"22","formula":"$false","rule":"resolution","parents":["21","20"],"role":"contradiction","at_ms":11.816}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"22","at_ms":12.149}

@@ -1,0 +1,18 @@
+{"type":"start","schema":"prooftrace/v1","prover":"iProver","problem":"SET045-5","mode":"search","selection":"given","at_ms":0,"x-profile":"interactive-superposition","x-budget-s":20,"x-experiment":{"budget_s":20,"preprocessor":"off","strategy":"native","model":"none","intervention":"none","collection":"interactive-superposition/v1+raw","input_sha256":"72d93daf7d66ecf4b39f333eefe1a566af19e8119593feb536d2935218ea951d","solver_sha256":"bc410c823790f2ce57bc68daa81c534a03277620b1988bbd8febea8fa035c10c"}}
+{"type":"node","id":"c_52","role":"input","formula":"tcf(c_52,plain,![X0:$i]:  (element(X0,a)),file('redacted', clause_4)).","rule":"input","parents":[],"at_ms":12.129}
+{"type":"node","id":"c_49","role":"input","formula":"tcf(c_49,plain,![X0:$i,X1:$i]:  (~element(X0,f(X1))|element(X0,X1)),file('redacted', clause_1)).","rule":"input","parents":[],"at_ms":12.129}
+{"type":"node","id":"c_50","role":"input","formula":"tcf(c_50,plain,![X0:$i,X1:$i]:  (~element(X0,f(X1))|~element(X0,X0)),file('redacted', clause_2)).","rule":"input","parents":[],"at_ms":12.129}
+{"type":"node","id":"c_51","role":"input","formula":"tcf(c_51,plain,![X0:$i,X1:$i]:  (~element(X0,X1)|element(X0,f(X1))|element(X0,X0)),file('redacted', clause_3)).","rule":"input","parents":[],"at_ms":12.129}
+{"type":"select","id":"c_52","step":1,"at_ms":13.51}
+{"type":"select","id":"c_49","step":2,"at_ms":13.564}
+{"type":"select","id":"c_50","step":3,"at_ms":13.598}
+{"type":"select","id":"c_51","step":4,"at_ms":13.629}
+{"type":"node","id":"c_71","role":"derived","formula":"tcf(c_71,plain,![X0:$i]:  (~element(f(X0),X0)|element(f(X0),f(X0))),inference(equality_factoring,[status(thm)],[c_51])).","rule":"equality_factoring","parents":["c_51"],"at_ms":13.781}
+{"type":"node","id":"c_68","role":"derived","formula":"tcf(c_68,plain,![X0:$i,X1:$i]:  (~element(f(X0),X1)|element(f(X0),f(X1))|element(f(X0),X0)),inference(superposition,[status(thm)],[c_51,c_49])).","rule":"superposition","parents":["c_51","c_49"],"at_ms":13.781}
+{"type":"node","id":"c_67","role":"derived","formula":"tcf(c_67,plain,![X0:$i,X1:$i]:  (~element(f(X0),f(X0))|~element(f(X0),X1)|element(f(X0),f(X1))),inference(superposition,[status(thm)],[c_51,c_50])).","rule":"superposition","parents":["c_51","c_50"],"at_ms":13.781}
+{"type":"select","id":"c_71","step":5,"at_ms":14.164}
+{"type":"node","id":"c_90","role":"derived","formula":"tcf(c_90,plain,![X0:$i]:  (~element(f(X0),X0)),inference(backward_subsumption_resolution,[status(thm)],[c_71,c_86])).","rule":"backward_subsumption_resolution","parents":["c_71","c_86"],"at_ms":14.233}
+{"type":"select","id":"c_90","step":6,"at_ms":14.477}
+{"type":"node","id":"c_86","role":"derived","formula":"tcf(c_86,plain,![X0:$i]:  (~element(f(X0),f(X0))|~element(f(X0),X0)),inference(superposition,[status(thm)],[c_71,c_50])).","rule":"superposition","parents":["c_71","c_50"],"at_ms":14.707}
+{"type":"node","id":"c_95","role":"contradiction","formula":"tcf(c_95,plain, ($false),inference(superposition,[status(thm)],[c_52,c_90])).","rule":"superposition","parents":["c_52","c_90"],"at_ms":14.707}
+{"type":"finish","at_ms":16.073,"status":"unsatisfiable","root":"c_95","x-tail-bytes":0,"x-handshakes":3,"x-exit-code":0}

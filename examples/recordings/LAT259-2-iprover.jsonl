@@ -1,0 +1,21 @@
+{"type":"start","schema":"prooftrace/v1","prover":"iProver","problem":"LAT259-2","mode":"search","selection":"given","at_ms":0,"x-profile":"interactive-superposition","x-budget-s":20,"x-experiment":{"budget_s":20,"preprocessor":"off","strategy":"native","model":"none","intervention":"none","collection":"interactive-superposition/v1+raw","input_sha256":"1db1b788d7fd4062ae7f3416bb36e46d2453f050d94016e4eee536dda50e9ec2","solver_sha256":"bc410c823790f2ce57bc68daa81c534a03277620b1988bbd8febea8fa035c10c"}}
+{"type":"node","id":"c_51","role":"input","formula":"tcf(c_51,plain, (v_a != v_b),file('redacted', cls_conjecture_2)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_54","role":"input","formula":"tcf(c_54,plain, (c_in(v_cl,c_Tarski_OPartialOrder,tc_Tarski_Opotype_Opotype__ext__type(t_a,tc_Product__Type_Ounit))),file('redacted', cls_Tarski_Ocl_A_58_APartialOrder_0)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_55","role":"input","formula":"tcf(c_55,plain, (c_Tarski_Opotype_Oorder(v_cl,t_a,tc_Product__Type_Ounit) = v_r),file('redacted', cls_Tarski_Or_A_61_61_Aorder_Acl_0)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_50","role":"input","formula":"tcf(c_50,plain, (c_in(c_Pair(v_b,v_a,t_a,t_a),v_r,tc_prod(t_a,t_a))),file('redacted', cls_conjecture_1)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_49","role":"input","formula":"tcf(c_49,plain, (c_in(c_Pair(v_a,v_b,t_a,t_a),v_r,tc_prod(t_a,t_a))),file('redacted', cls_conjecture_0)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_53","role":"input","formula":"tcf(c_53,plain,![X0:$i,X1:$i]:  (~c_in(X0,c_Tarski_OPartialOrder,tc_Tarski_Opotype_Opotype__ext__type(X1,tc_Product__Type_Ounit))|c_Relation_Oantisym(c_Tarski_Opotype_Oorder(X0,X1,tc_Product__Type_Ounit),X1)),file('redacted', cls_Tarski_OPartialOrder__iff_1)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"node","id":"c_52","role":"input","formula":"tcf(c_52,plain,![X0:$i,X1:$i,X2:$i,X3:$i]:  (~c_in(c_Pair(X0,X1,X2,X2),X3,tc_prod(X2,X2))|~c_in(c_Pair(X1,X0,X2,X2),X3,tc_prod(X2,X2))|~c_Relation_Oantisym(X3,X2)|X0 = X1),file('redacted', cls_Relation_Oantisym__def_0)).","rule":"input","parents":[],"at_ms":12.117}
+{"type":"select","id":"c_51","step":1,"at_ms":13.548}
+{"type":"select","id":"c_49","step":2,"at_ms":13.629}
+{"type":"select","id":"c_50","step":3,"at_ms":13.671}
+{"type":"select","id":"c_54","step":4,"at_ms":13.703}
+{"type":"select","id":"c_55","step":5,"at_ms":13.731}
+{"type":"select","id":"c_53","step":6,"at_ms":13.764}
+{"type":"node","id":"c_70","role":"derived","formula":"tcf(c_70,plain, (c_Relation_Oantisym(v_r,t_a)),inference(light_normalisation,[status(thm)],[c_69,c_55])).","rule":"light_normalisation","parents":["c_69","c_55"],"at_ms":13.792}
+{"type":"select","id":"c_70","step":7,"at_ms":14.067}
+{"type":"select","id":"c_52","step":8,"at_ms":14.179}
+{"type":"node","id":"c_69","role":"derived","formula":"tcf(c_69,plain, (c_Relation_Oantisym(c_Tarski_Opotype_Oorder(v_cl,t_a,tc_Product__Type_Ounit),t_a)),inference(superposition,[status(thm)],[c_54,c_53])).","rule":"superposition","parents":["c_54","c_53"],"at_ms":14.518}
+{"type":"node","id":"c_80","role":"derived","formula":"tcf(c_80,plain, (~c_in(c_Pair(v_a,v_b,t_a,t_a),v_r,tc_prod(t_a,t_a))|~c_Relation_Oantisym(v_r,t_a)|v_a = v_b),inference(superposition,[status(thm)],[c_50,c_52])).","rule":"superposition","parents":["c_50","c_52"],"at_ms":14.518}
+{"type":"node","id":"c_81","role":"contradiction","formula":"tcf(c_81,plain, ($false),inference(forward_subsumption_resolution,[status(thm)],[c_80,c_51,c_70,c_49])).","rule":"forward_subsumption_resolution","parents":["c_80","c_51","c_70","c_49"],"at_ms":14.518}
+{"type":"finish","at_ms":16.022,"status":"unsatisfiable","root":"c_81","x-tail-bytes":0,"x-handshakes":2,"x-exit-code":0}

@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+
+# Local prover outputs may contain private problems and machine paths.
+*.log
+*.jsonl
+!examples/*.jsonl
+!tests/fixtures/*.jsonl
+!examples/semantic/*.jsonl
+!examples/recordings/*.jsonl

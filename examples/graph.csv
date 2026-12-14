@@ -1,0 +1,4 @@
+id,formula,parents,rule,role,label
+1,owl(pip),,fact,input,Pip 是猫头鹰
+2,owl(X) => animal(X),,rule,input,猫头鹰都是动物
+3,animal(pip),1|2,apply,derived,Pip 是动物

@@ -1,0 +1,48 @@
+{"type":"start","schema":"prooftrace/v1","prover":"iProver","problem":"COM001-1","mode":"search","selection":"given","at_ms":0,"x-profile":"interactive-superposition","x-budget-s":20,"x-experiment":{"budget_s":20,"preprocessor":"off","strategy":"native","model":"none","intervention":"none","collection":"interactive-superposition/v1+raw","input_sha256":"d273efa5b8dc26168a2438434d0d9a75c48e37875de146aa7ab8011321feab51","solver_sha256":"bc410c823790f2ce57bc68daa81c534a03277620b1988bbd8febea8fa035c10c"}}
+{"type":"node","id":"c_57","role":"input","formula":"tcf(c_57,plain, (follows(p8,p3)),file('redacted', transition_3_to_8)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_56","role":"input","formula":"tcf(c_56,plain, (follows(p5,p4)),file('redacted', transition_4_to_5)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_53","role":"input","formula":"tcf(c_53,plain, (labels(loop,p3)),file('redacted', label_state_3)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_59","role":"input","formula":"tcf(c_59,plain, (~succeeds(p3,p3)),file('redacted', prove_there_is_a_loop_through_p3)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_58","role":"input","formula":"tcf(c_58,plain, (has(p8,goto(loop))),file('redacted', state_8)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_55","role":"input","formula":"tcf(c_55,plain, (has(p4,goto(out))),file('redacted', state_4)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_54","role":"input","formula":"tcf(c_54,plain, (has(p3,ifthen(equal_function(register_j,n),p4))),file('redacted', state_3)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_49","role":"input","formula":"tcf(c_49,plain,![X0:$i,X1:$i]:  (~follows(X0,X1)|succeeds(X0,X1)),file('redacted', direct_success)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_52","role":"input","formula":"tcf(c_52,plain,![X0:$i,X1:$i,X2:$i]:  (~has(X0,ifthen(X1,X2))|succeeds(X2,X0)),file('redacted', conditional_success)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_50","role":"input","formula":"tcf(c_50,plain,![X0:$i,X1:$i,X2:$i]:  (~succeeds(X0,X1)|~succeeds(X1,X2)|succeeds(X0,X2)),file('redacted', transitivity_of_success)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"node","id":"c_51","role":"input","formula":"tcf(c_51,plain,![X0:$i,X1:$i,X2:$i]:  (~has(X0,goto(X1))|~labels(X1,X2)|succeeds(X2,X0)),file('redacted', goto_success)).","rule":"input","parents":[],"at_ms":11.5}
+{"type":"select","id":"c_59","step":1,"at_ms":13.033}
+{"type":"select","id":"c_53","step":2,"at_ms":13.104}
+{"type":"select","id":"c_56","step":3,"at_ms":13.143}
+{"type":"select","id":"c_57","step":4,"at_ms":13.172}
+{"type":"select","id":"c_55","step":5,"at_ms":13.198}
+{"type":"select","id":"c_58","step":6,"at_ms":13.222}
+{"type":"select","id":"c_49","step":7,"at_ms":13.244}
+{"type":"node","id":"c_66","role":"derived","formula":"tcf(c_66,plain, (succeeds(p8,p3)),inference(superposition,[status(thm)],[c_57,c_49])).","rule":"superposition","parents":["c_57","c_49"],"at_ms":13.273}
+{"type":"node","id":"c_65","role":"derived","formula":"tcf(c_65,plain, (succeeds(p5,p4)),inference(superposition,[status(thm)],[c_56,c_49])).","rule":"superposition","parents":["c_56","c_49"],"at_ms":13.273}
+{"type":"select","id":"c_65","step":8,"at_ms":13.561}
+{"type":"select","id":"c_66","step":9,"at_ms":13.594}
+{"type":"select","id":"c_54","step":10,"at_ms":13.618}
+{"type":"select","id":"c_52","step":11,"at_ms":13.656}
+{"type":"node","id":"c_71","role":"derived","formula":"tcf(c_71,plain, (succeeds(p4,p3)),inference(superposition,[status(thm)],[c_54,c_52])).","rule":"superposition","parents":["c_54","c_52"],"at_ms":13.682}
+{"type":"select","id":"c_50","step":12,"at_ms":13.9}
+{"type":"node","id":"c_79","role":"derived","formula":"tcf(c_79,plain,![X0:$i]:  (~succeeds(p3,X0)|succeeds(p8,X0)),inference(superposition,[status(thm)],[c_66,c_50])).","rule":"superposition","parents":["c_66","c_50"],"at_ms":13.939}
+{"type":"node","id":"c_78","role":"derived","formula":"tcf(c_78,plain,![X0:$i]:  (~succeeds(p4,X0)|succeeds(p5,X0)),inference(superposition,[status(thm)],[c_65,c_50])).","rule":"superposition","parents":["c_65","c_50"],"at_ms":13.939}
+{"type":"select","id":"c_51","step":13,"at_ms":14.216}
+{"type":"node","id":"c_92","role":"derived","formula":"tcf(c_92,plain,![X0:$i]:  (~labels(loop,X0)|succeeds(X0,p8)),inference(superposition,[status(thm)],[c_58,c_51])).","rule":"superposition","parents":["c_58","c_51"],"at_ms":14.279}
+{"type":"node","id":"c_91","role":"derived","formula":"tcf(c_91,plain,![X0:$i]:  (~labels(out,X0)|succeeds(X0,p4)),inference(superposition,[status(thm)],[c_55,c_51])).","rule":"superposition","parents":["c_55","c_51"],"at_ms":14.279}
+{"type":"select","id":"c_71","step":14,"at_ms":14.544}
+{"type":"node","id":"c_99","role":"derived","formula":"tcf(c_99,plain,![X0:$i]:  (~succeeds(p3,X0)|succeeds(p4,X0)),inference(superposition,[status(thm)],[c_71,c_50])).","rule":"superposition","parents":["c_71","c_50"],"at_ms":14.583}
+{"type":"select","id":"c_78","step":15,"at_ms":14.776}
+{"type":"node","id":"c_106","role":"derived","formula":"tcf(c_106,plain, (succeeds(p5,p3)),inference(superposition,[status(thm)],[c_71,c_78])).","rule":"superposition","parents":["c_71","c_78"],"at_ms":14.811}
+{"type":"select","id":"c_106","step":16,"at_ms":15.001}
+{"type":"node","id":"c_107","role":"derived","formula":"tcf(c_107,plain,![X0:$i]:  (~succeeds(p3,X0)|succeeds(p5,X0)),inference(superposition,[status(thm)],[c_106,c_50])).","rule":"superposition","parents":["c_106","c_50"],"at_ms":15.029}
+{"type":"select","id":"c_79","step":17,"at_ms":15.237}
+{"type":"select","id":"c_91","step":18,"at_ms":15.264}
+{"type":"select","id":"c_92","step":19,"at_ms":15.294}
+{"type":"node","id":"c_122","role":"derived","formula":"tcf(c_122,plain, (succeeds(p3,p8)),inference(superposition,[status(thm)],[c_53,c_92])).","rule":"superposition","parents":["c_53","c_92"],"at_ms":15.316}
+{"type":"select","id":"c_122","step":20,"at_ms":15.503}
+{"type":"node","id":"c_124","role":"derived","formula":"tcf(c_124,plain, (succeeds(p8,p8)),inference(superposition,[status(thm)],[c_122,c_79])).","rule":"superposition","parents":["c_122","c_79"],"at_ms":15.57}
+{"type":"node","id":"c_123","role":"derived","formula":"tcf(c_123,plain,![X0:$i]:  (~succeeds(p8,X0)|succeeds(p3,X0)),inference(superposition,[status(thm)],[c_122,c_50])).","rule":"superposition","parents":["c_122","c_50"],"at_ms":15.57}
+{"type":"node","id":"c_127","role":"derived","formula":"tcf(c_127,plain, (~succeeds(p8,p3)|succeeds(p3,p3)),inference(instantiation,[status(thm)],[c_123])).","rule":"instantiation","parents":["c_123"],"at_ms":16.138}
+{"type":"node","id":"c_128","role":"contradiction","formula":"tcf(c_128,plain, ($false),inference(prop_impl_just,[status(thm)],[c_127,c_66,c_59])).","rule":"prop_impl_just","parents":["c_127","c_66","c_59"],"at_ms":16.138}
+{"type":"finish","at_ms":17.45,"status":"unsatisfiable","root":"c_128","x-tail-bytes":0,"x-handshakes":10,"x-exit-code":0}

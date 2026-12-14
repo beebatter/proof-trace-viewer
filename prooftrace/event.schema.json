@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proof Trace v1 event",
+  "description": "One prooftrace/v1 JSON Lines event. Content extensions remain optional. Use prooftrace check for run order, reference integrity and rank versus size.",
+  "type": "object",
+  "allOf": [{ "$ref": "#/$defs/extensions" }],
+  "properties": {
+    "schema": { "const": "prooftrace/v1" },
+    "at_ms": { "$ref": "#/$defs/finite", "minimum": 0, "description": "Elapsed milliseconds since run start." }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/start" },
+    { "$ref": "#/$defs/node" },
+    { "$ref": "#/$defs/select" },
+    { "$ref": "#/$defs/finish" }
+  ],
+  "$defs": {
+    "string": { "type": "string", "not": { "pattern": "[\\ud800-\\udfff]" } },
+    "text": { "$ref": "#/$defs/string", "pattern": "[^\\s\\u001c-\\u001f\\u0085\\ufeff]" },
+    "positive": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "finite": { "type": "number", "minimum": -1.7976931348623157e308, "maximum": 1.7976931348623157e308 },
+    "extensions": {
+      "propertyNames": {
+        "if": { "pattern": "^x-" },
+        "then": { "$ref": "#/$defs/string", "pattern": "^x-[\\s\\S]*[^\\s\\u001c-\\u001f\\u0085\\ufeff]" }
+      },
+      "patternProperties": { "^x-": { "$ref": "#/$defs/value" } }
+    },
+    "value": {
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "not": { "type": "string", "pattern": "[\\ud800-\\udfff]" },
+      "propertyNames": { "$ref": "#/$defs/string" },
+      "items": { "$ref": "#/$defs/value" },
+      "additionalProperties": { "$ref": "#/$defs/value" }
+    },
+    "start": {
+      "type": "object",
+      "required": ["type", "schema", "prover", "problem", "mode", "selection"],
+      "properties": {
+        "type": { "const": "start" },
+        "schema": { "const": "prooftrace/v1" },
+        "prover": { "$ref": "#/$defs/text" },
+        "problem": { "$ref": "#/$defs/text" },
+        "mode": { "enum": ["search", "proof"] },
+        "selection": { "enum": ["activation", "given", "decision", "none"] }
+      },
+      "if": { "properties": { "mode": { "const": "proof" } } },
+      "then": { "properties": { "selection": { "const": "none" } } }
+    },
+    "node": {
+      "type": "object",
+      "required": ["type", "id", "formula", "parents", "rule", "role"],
+      "properties": {
+        "type": { "const": "node" },
+        "id": { "$ref": "#/$defs/text" },
+        "formula": { "$ref": "#/$defs/text" },
+        "parents": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "rule": { "$ref": "#/$defs/text" },
+        "role": { "enum": ["input", "goal", "derived", "contradiction"] },
+        "label": { "$ref": "#/$defs/text" }
+      }
+    },
+    "queue": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensions" }],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "size": { "$ref": "#/$defs/positive" },
+        "rank": { "$ref": "#/$defs/positive" },
+        "score": { "$ref": "#/$defs/finite" }
+      }
+    },
+    "select": {
+      "type": "object",
+      "required": ["type", "step", "id"],
+      "properties": {
+        "type": { "const": "select" },
+        "step": { "$ref": "#/$defs/positive" },
+        "id": { "$ref": "#/$defs/text" },
+        "formula": { "$ref": "#/$defs/text" },
+        "reason": { "$ref": "#/$defs/text" },
+        "forced": { "type": "boolean" },
+        "queue": { "$ref": "#/$defs/queue" }
+      }
+    },
+    "finish": {
+      "type": "object",
+      "required": ["type", "status"],
+      "properties": {
+        "type": { "const": "finish" },
+        "status": { "enum": ["proved", "unsatisfiable", "satisfiable", "timeout", "unknown", "error", "cancelled"] },
+        "root": { "$ref": "#/$defs/text" },
+        "detail": { "$ref": "#/$defs/string" }
+      }
+    }
+  }
+}

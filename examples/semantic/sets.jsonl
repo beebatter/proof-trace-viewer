@@ -1,0 +1,20 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"member(pip,living) ?","mode":"search","selection":"activation"}
+{"type":"node","id":"1","formula":"member(pip,birds)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"2","formula":"subset(birds,animals)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"3","formula":"subset(animals,living)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"4","formula":"~member(X0,X1) | ~subset(X1,X2) | member(X0,X2)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"5","formula":"~member(pip,living)","rule":"input(negated conjecture)","parents":[],"role":"goal"}
+{"type":"select","id":"5","step":1}
+{"type":"select","id":"1","step":2}
+{"type":"select","id":"2","step":3}
+{"type":"select","id":"3","step":4}
+{"type":"select","id":"4","step":5,"formula":"~subset(X1,X2) | ~member(X0,X1) | member(X0,X2)"}
+{"type":"node","id":"6","formula":"~member(X0,birds) | member(X0,animals)","rule":"resolution","parents":["4","2"],"role":"derived"}
+{"type":"node","id":"7","formula":"~member(X0,animals) | member(X0,living)","rule":"resolution","parents":["4","3"],"role":"derived"}
+{"type":"select","id":"6","step":6}
+{"type":"node","id":"8","formula":"member(pip,animals)","rule":"resolution","parents":["6","1"],"role":"derived"}
+{"type":"select","id":"8","step":7}
+{"type":"select","id":"7","step":8}
+{"type":"node","id":"9","formula":"member(pip,living)","rule":"resolution","parents":["7","8"],"role":"derived"}
+{"type":"node","id":"10","formula":"$false","rule":"forward subsumption resolution","parents":["9","5"],"role":"contradiction"}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"10"}

@@ -1,0 +1,43 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"NUM016-2","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"6d99b70bb76fd12a8fb959c9f1a230ead9dd0e4271dc5a438077b6ce61684874","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"~less(X0,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.81}
+{"type":"node","id":"2","formula":"~less(X0,X1) | ~less(X1,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.924}
+{"type":"node","id":"3","formula":"less(X0,factorial_plus_one(X0))","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.974}
+{"type":"node","id":"4","formula":"~divides(X0,factorial_plus_one(X1)) | less(X1,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.012}
+{"type":"node","id":"5","formula":"prime(X0) | divides(prime_divisor(X0),X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.043}
+{"type":"node","id":"6","formula":"prime(X0) | prime(prime_divisor(X0))","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.071}
+{"type":"node","id":"7","formula":"prime(X0) | less(prime_divisor(X0),X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.096}
+{"type":"node","id":"8","formula":"~prime(X0) | ~less(a,X0) | less(factorial_plus_one(a),X0)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.122}
+{"type":"select","id":"8","step":1,"formula":"less(factorial_plus_one(a),X0) | ~less(a,X0) | ~prime(X0)","at_ms":8.182}
+{"type":"select","id":"1","step":2,"at_ms":8.233}
+{"type":"node","id":"9","formula":"~less(a,factorial_plus_one(a)) | ~prime(factorial_plus_one(a))","rule":"resolution","parents":["1","8"],"role":"derived","at_ms":8.258}
+{"type":"node","id":"10","formula":"~prime(factorial_plus_one(a))","rule":"forward subsumption resolution","parents":["9","3"],"role":"derived","at_ms":8.296}
+{"type":"select","id":"10","step":3,"at_ms":8.333}
+{"type":"select","id":"3","step":4,"at_ms":8.357}
+{"type":"select","id":"6","step":5,"formula":"prime(prime_divisor(X0)) | prime(X0)","at_ms":8.379}
+{"type":"select","id":"2","step":6,"formula":"~less(X1,X0) | ~less(X0,X1)","at_ms":8.411}
+{"type":"node","id":"11","formula":"~less(X0,factorial_plus_one(a)) | ~less(a,X0) | ~prime(X0)","rule":"resolution","parents":["2","8"],"role":"derived","at_ms":8.437}
+{"type":"node","id":"12","formula":"~less(factorial_plus_one(X0),X0)","rule":"resolution","parents":["2","3"],"role":"derived","at_ms":8.466}
+{"type":"select","id":"11","step":7,"at_ms":8.499}
+{"type":"node","id":"13","formula":"~less(a,factorial_plus_one(a)) | ~prime(factorial_plus_one(a)) | ~less(a,factorial_plus_one(a)) | ~prime(factorial_plus_one(a))","rule":"resolution","parents":["11","8"],"role":"derived","at_ms":8.52}
+{"type":"node","id":"14","formula":"~less(a,a) | ~prime(a)","rule":"resolution","parents":["11","3"],"role":"derived","at_ms":8.55}
+{"type":"node","id":"15","formula":"~less(a,factorial_plus_one(a)) | ~prime(factorial_plus_one(a))","rule":"duplicate literal removal","parents":["13"],"role":"derived","at_ms":8.576}
+{"type":"select","id":"5","step":8,"formula":"divides(prime_divisor(X0),X0) | prime(X0)","at_ms":8.602}
+{"type":"select","id":"12","step":9,"at_ms":8.631}
+{"type":"node","id":"16","formula":"~less(a,a) | ~prime(a)","rule":"resolution","parents":["12","8"],"role":"derived","at_ms":8.652}
+{"type":"select","id":"7","step":10,"formula":"less(prime_divisor(X0),X0) | prime(X0)","at_ms":8.676}
+{"type":"node","id":"17","formula":"prime(X0) | ~less(X0,prime_divisor(X0))","rule":"resolution","parents":["7","2"],"role":"derived","at_ms":8.724}
+{"type":"node","id":"18","formula":"prime(factorial_plus_one(a)) | ~less(a,prime_divisor(factorial_plus_one(a))) | ~prime(prime_divisor(factorial_plus_one(a)))","rule":"resolution","parents":["7","11"],"role":"derived","at_ms":8.749}
+{"type":"node","id":"19","formula":"~less(a,prime_divisor(factorial_plus_one(a))) | ~prime(prime_divisor(factorial_plus_one(a)))","rule":"forward subsumption resolution","parents":["18","10"],"role":"derived","at_ms":8.777}
+{"type":"select","id":"19","step":11,"at_ms":8.817}
+{"type":"select","id":"4","step":12,"at_ms":8.837}
+{"type":"node","id":"20","formula":"less(X0,prime_divisor(factorial_plus_one(X0))) | prime(factorial_plus_one(X0))","rule":"resolution","parents":["4","5"],"role":"derived","at_ms":8.857}
+{"type":"select","id":"17","step":13,"formula":"~less(X0,prime_divisor(X0)) | prime(X0)","at_ms":8.887}
+{"type":"node","id":"21","formula":"prime(factorial_plus_one(a)) | ~less(a,prime_divisor(factorial_plus_one(a))) | ~prime(prime_divisor(factorial_plus_one(a)))","rule":"resolution","parents":["17","8"],"role":"derived","at_ms":8.913}
+{"type":"select","id":"20","step":14,"at_ms":8.938}
+{"type":"node","id":"22","formula":"prime(factorial_plus_one(X0)) | ~less(prime_divisor(factorial_plus_one(X0)),X0)","rule":"resolution","parents":["20","2"],"role":"derived","at_ms":8.958}
+{"type":"node","id":"23","formula":"prime(factorial_plus_one(a)) | ~prime(prime_divisor(factorial_plus_one(a)))","rule":"resolution","parents":["20","19"],"role":"derived","at_ms":8.985}
+{"type":"node","id":"24","formula":"~prime(prime_divisor(factorial_plus_one(a)))","rule":"forward subsumption resolution","parents":["23","10"],"role":"derived","at_ms":9.009}
+{"type":"select","id":"24","step":15,"at_ms":9.041}
+{"type":"node","id":"25","formula":"prime(factorial_plus_one(a))","rule":"resolution","parents":["24","6"],"role":"derived","at_ms":9.061}
+{"type":"node","id":"26","formula":"$false","rule":"forward subsumption resolution","parents":["25","10"],"role":"contradiction","at_ms":9.084}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"26","at_ms":9.422}

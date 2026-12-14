@@ -1,0 +1,19 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Z3","problem":"Two meetings in an hour","mode":"proof","selection":"none","x-version":"5.5.0"}
+{"type":"node","id":"z1","rule":"th-lemma","role":"derived","formula":"true","parents":[]}
+{"type":"node","id":"z2","rule":"asserted","role":"input","formula":"(>= x 40)","parents":[]}
+{"type":"node","id":"z3","rule":"rewrite","role":"derived","formula":"(= (>= x 40) (>= x 40))","parents":[]}
+{"type":"node","id":"z4","rule":"mp","role":"derived","formula":"(>= x 40)","parents":["z2","z3"]}
+{"type":"node","id":"z5","rule":"th-lemma","role":"derived","formula":"(>= (* 1 x) 40)","parents":["z1","z4"]}
+{"type":"node","id":"z6","rule":"asserted","role":"input","formula":"(>= y 30)","parents":[]}
+{"type":"node","id":"z7","rule":"rewrite","role":"derived","formula":"(= (>= y 30) (>= y 30))","parents":[]}
+{"type":"node","id":"z8","rule":"mp","role":"derived","formula":"(>= y 30)","parents":["z6","z7"]}
+{"type":"node","id":"z9","rule":"th-lemma","role":"derived","formula":"(>= (* 1 y) 30)","parents":["z1","z8"]}
+{"type":"node","id":"z10","rule":"asserted","role":"input","formula":"(<= (+ x y) 60)","parents":[]}
+{"type":"node","id":"z11","rule":"rewrite","role":"derived","formula":"(= (<= (+ x y) 60) (<= (+ x y) 60))","parents":[]}
+{"type":"node","id":"z12","rule":"mp","role":"derived","formula":"(<= (+ x y) 60)","parents":["z10","z11"]}
+{"type":"node","id":"z13","rule":"rewrite","role":"derived","formula":"(= (+ x y) (+ x y))","parents":[]}
+{"type":"node","id":"z14","rule":"monotonicity","role":"derived","formula":"(= (<= (+ x y) 60) (<= (+ x y) 60))","parents":["z13"]}
+{"type":"node","id":"z15","rule":"mp","role":"derived","formula":"(<= (+ x y) 60)","parents":["z12","z14"]}
+{"type":"node","id":"z16","rule":"th-lemma","role":"derived","formula":"(<= (+ (* 1 x) (* 1 y)) 60)","parents":["z1","z15"]}
+{"type":"node","id":"z17","rule":"th-lemma","role":"contradiction","formula":"false","parents":["z1","z5","z9","z16"]}
+{"type":"finish","status":"unsatisfiable","root":"z17","detail":"Z3 · unsat"}

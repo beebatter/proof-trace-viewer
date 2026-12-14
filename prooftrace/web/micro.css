@@ -1,0 +1,66 @@
+.mx-root {
+  --mx-rule:#d6e1ee;
+  --mx-muted:#4c647c;
+  --mx-var:#5744a1;
+  --mx-code:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  color:#18344e;background:white;line-height:1.45;font-size:13px;min-width:0;
+  container:micro / inline-size;
+  max-height:440px;overflow:auto;scrollbar-width:thin;padding:10px 12px;
+}
+.mx-root * {box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mx-root button {cursor:pointer;margin:0;text-align:left;box-shadow:none}
+.mx-root button:focus-visible,.mx-toggle:focus-visible {outline:2px solid #2978d8;outline-offset:1px}
+.mx-heading,.mx-status,.mx-lead,.mx-maps,.mx-diff,.mx-part,.mx-args {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mx-title {font-size:15px}
+.mx-count {font-size:12px;color:var(--mx-var);background:#f3f1fd;padding:1px 7px;border-radius:4px}
+.mx-rule {color:#35526d;margin-left:auto;font:12px var(--mx-code)}
+.mx-status {min-height:25px;margin-bottom:4px}
+.mx-note {color:var(--mx-muted);font-size:12px;line-height:1.5}
+.mx-root .mx-clear {padding:0 6px;border:1px solid #c8d7ed;background:#eaf3ff;color:#144fa2;border-radius:4px;font:600 12px/1.55 var(--mx-code)}
+.mx-diagram {border:1px solid var(--mx-rule);border-radius:7px;overflow:hidden;margin-bottom:8px}
+.mx-row,.mx-rawline {display:grid;grid-template-columns:minmax(82px,13%) minmax(0,1fr);align-items:center;gap:7px;padding:8px}
+.mx-row+.mx-row {border-top:1px solid var(--mx-rule)}
+.mx-row.mx-result {background:#eff9f7;border-color:#b4d9d4;color:#125d52}
+.mx-root .mx-pick,.mx-ref {font:600 12px/1.55 var(--mx-code);border:0;background:transparent;color:#2054a1;border-radius:4px;padding:2px 1px}
+.mx-ref {color:#066357}
+.mx-root .mx-pick:hover {text-decoration:underline}
+.mx-tree {display:grid;gap:5px}
+.mx-part {flex-wrap:nowrap;gap:0;font:13px/1.6 var(--mx-code)}
+.mx-head {max-width:29%;color:#225baa;font-weight:650}
+.mx-result .mx-head {color:#006957}
+.mx-args {position:relative;flex:1;gap:4px;margin-left:12px;padding-left:8px;border-left:1px solid #9fb8d2}
+.mx-args:before {content:"";position:absolute;border-top:1px solid #9fb8d2;width:11px;top:50%;left:-11px}
+.mx-arg {display:inline-block;background:#f1f5fa;border:1px solid #e0e9f3;border-radius:4px;color:#2c4966;padding:1px 4px}
+.mx-result .mx-arg {background:#fff;border-color:#c6e4dd}
+.mx-root .mx-arg.mx-changed {background:#fff1da;border-color:#e5bd77;color:#82420e}
+.mx-index {color:#52687f;vertical-align:super;font-size:9px;margin-right:2px;line-height:1}
+.mx-wide {gap:3px;font-size:12px;line-height:1.5}
+.mx-wide .mx-arg {padding:1px 3px}
+.mx-root .mx-token {display:inline;font:inherit;line-height:inherit;letter-spacing:inherit;border:0;padding:0;border-radius:3px;background:transparent;color:inherit;white-space:inherit;overflow-wrap:anywhere}
+.mx-root .mx-token.mx-var {color:var(--mx-var);font-weight:660}
+.mx-root .mx-token:hover:enabled {background:#d7e6ff;color:#163f83;text-decoration:underline}
+.mx-root .mx-expand {font-size:12px;font-weight:600;line-height:1.6;color:#2156a0;border:1px solid #ccdbed;padding:1px 7px;border-radius:5px;background:white}
+.mx-root .mx-token[aria-pressed=true] {background:#2457b7;color:white;box-shadow:0 0 0 1px #2457b7}
+.mx-bottom {color:#ae4237;font-size:19px}
+.mx-diff {margin:6px 0 10px;color:#874412}
+.mx-edit,.mx-pair {display:inline-block;background:#fffbf5;padding:2px 6px;border-radius:4px;border:1px solid #f2ddbe;font:12px/1.5 var(--mx-code)}
+.mx-ordinal {margin-right:6px;color:#995214}
+.mx-lead .mx-label {color:#006457}
+.mx-lead .mx-value {font:600 13px/1.5 var(--mx-code);color:#13554c}
+.mx-maps {gap:4px;margin-top:5px}
+.mx-pair {background:#f6f8fb;border-color:#e0e7f0}
+.mx-value {font:inherit;color:#284868}
+.mx-raw {margin-top:8px;border-top:1px solid var(--mx-rule)}
+.mx-toggle {padding-top:7px;cursor:pointer;color:#2054a1;font-size:12px;font-weight:600}
+.mx-formula,.mx-unknown {font:12px/1.6 var(--mx-code);white-space:pre-wrap;color:#224563}
+.mx-rawline {align-items:start;padding-bottom:4px}
+@container micro (max-width:570px) {
+  .mx-row,.mx-rawline {grid-template-columns:minmax(0,1fr);gap:3px;padding:5px 8px}
+  .mx-head {max-width:31%}
+  .mx-root .mx-pick,.mx-ref {font-size:12px}
+  .mx-part {font-size:12px}
+  .mx-status {margin:5px 0 8px}
+}
+.mx-head.mx-pivot,.mx-removed {color:#ab3b35;border-radius:4px;background:#fff1ef}
+.mx-removed {font-size:12px;padding:1px 5px}
+.mx-root .mx-token.mx-linked {background:#e7f1ff;color:#1d50a0;box-shadow:0 0 0 1px #779bd3}

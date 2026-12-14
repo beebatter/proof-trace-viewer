@@ -1,0 +1,3 @@
+# Raw files are covered by the public catalog's byte-level SHA-256.
+examples/recordings/*.p -text
+examples/recordings/*.jsonl -text

@@ -1,0 +1,147 @@
+{
+  "vampire": {
+    "1": {
+      "label": [
+        "花园里在下雨",
+        "It rains in the garden"
+      ],
+      "story": [
+        "题目给出的事实。留意它最后和哪条推论冲突。",
+        "A fact of the problem. Look for the statement it contradicts."
+      ]
+    },
+    "2": {
+      "label": [
+        "下雨会打湿小路",
+        "Rain wets the path"
+      ],
+      "story": [
+        "第一条规则把下雨和路湿联系起来。",
+        "The first rule connects rain to a wet path."
+      ]
+    },
+    "3": {
+      "label": [
+        "湿路会打滑",
+        "Wet paths are slippery"
+      ],
+      "story": [
+        "第二条规则说，只要路湿了，它就会打滑。",
+        "The second rule takes us from wetness to slipping."
+      ]
+    },
+    "4": {
+      "label": [
+        "假设小路不滑",
+        "Assume no slipping"
+      ],
+      "story": [
+        "要证明小路会打滑，先暂时假设相反的情况。如果它导致矛盾，就能排除这个假设。",
+        "To prove the path is slippery, temporarily assume the opposite and look for a contradiction."
+      ]
+    },
+    "5": {
+      "label": [
+        "下雨时小路会滑",
+        "Rain makes paths slippery"
+      ],
+      "story": [
+        "把两条规则接起来，中间的“路湿”可以省掉，得到下雨就会路滑。",
+        "Join the two rules through wetness. Now rain directly implies a slippery path."
+      ]
+    },
+    "6": {
+      "label": [
+        "花园里没下雨",
+        "No rain in the garden"
+      ],
+      "story": [
+        "如果下雨就会路滑，现在又假设路不滑，那就只能推出没下雨。",
+        "Rain implies a slippery path. If the path is not slippery, it cannot be raining."
+      ]
+    },
+    "7": {
+      "label": [
+        "出现矛盾",
+        "Contradiction"
+      ],
+      "story": [
+        "“花园里没下雨”和已知的“花园里在下雨”冲突。排除最初的假设，小路会打滑。",
+        "No rain contradicts the given fact that it is raining. The assumption fails. The path is slippery."
+      ]
+    }
+  },
+  "iprover": {
+    "c_49": {
+      "label": [
+        "花园里在下雨",
+        "It rains in the garden"
+      ],
+      "story": [
+        "题目给出的事实。留意它最后和哪条推论冲突。",
+        "A fact of the problem. Look for the statement it contradicts."
+      ]
+    },
+    "c_52": {
+      "label": [
+        "假设小路不滑",
+        "Assume no slipping"
+      ],
+      "story": [
+        "要证明小路会打滑，先暂时假设相反的情况。如果它导致矛盾，就能排除这个假设。",
+        "To prove the path is slippery, temporarily assume the opposite and look for a contradiction."
+      ],
+      "role": "goal"
+    },
+    "c_51": {
+      "label": [
+        "湿路会打滑",
+        "Wet paths are slippery"
+      ],
+      "story": [
+        "第二条规则说，只要路湿了，它就会打滑。",
+        "The second rule takes us from wetness to slipping."
+      ]
+    },
+    "c_50": {
+      "label": [
+        "下雨会打湿小路",
+        "Rain wets the path"
+      ],
+      "story": [
+        "第一条规则把下雨和路湿联系起来。",
+        "The first rule connects rain to a wet path."
+      ]
+    },
+    "c_61": {
+      "label": [
+        "下雨时小路会滑",
+        "Rain makes paths slippery"
+      ],
+      "story": [
+        "把两条规则接起来，中间的“路湿”可以省掉，得到下雨就会路滑。",
+        "Join the two rules through wetness. Now rain directly implies a slippery path."
+      ]
+    },
+    "c_64": {
+      "label": [
+        "花园下雨，园路就滑",
+        "If it rains here, this path is slippery"
+      ],
+      "story": [
+        "把一般规则里的地点换成这个花园，得到只针对它的小路的规则。",
+        "Apply the general rule to this particular garden."
+      ]
+    },
+    "c_65": {
+      "label": [
+        "出现矛盾",
+        "Contradiction"
+      ],
+      "story": [
+        "花园在下雨，所以园路会滑。这与“假设小路不滑”冲突。因此小路会打滑。",
+        "It rains here, so this path is slippery. That contradicts our assumption."
+      ]
+    }
+  }
+}

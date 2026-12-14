@@ -1,0 +1,13 @@
+{"type":"start","schema":"prooftrace/v1","prover":"iProver","problem":"Garden path","mode":"search","selection":"given"}
+{"type":"node","id":"c_49","parents":[],"formula":"tcf(c_49,plain, (rain(garden)),file('redacted', rain)).","rule":"file","role":"input","at_ms":9.674}
+{"type":"node","id":"c_52","parents":[],"formula":"tcf(c_52,plain, (~slippery(path(garden))),file('redacted', deny_goal)).","rule":"file","role":"input","at_ms":9.674}
+{"type":"node","id":"c_51","parents":[],"formula":"tcf(c_51,plain,![X0:$i]:  (~wet(X0)|slippery(X0)),file('redacted', wet_is_slippery)).","rule":"file","role":"input","at_ms":9.674}
+{"type":"node","id":"c_50","parents":[],"formula":"tcf(c_50,plain,![X0:$i]:  (~rain(X0)|wet(path(X0))),file('redacted', rain_wets_path)).","rule":"file","role":"input","at_ms":9.674}
+{"type":"select","step":1,"id":"c_52","queue":{"name":"Q1","size":4},"reason":"猜想距离↑ → 符号数↑ → 子句编号↑","at_ms":10.176}
+{"type":"select","step":2,"id":"c_49","queue":{"name":"Q1","size":3},"reason":"猜想距离↑ → 符号数↑ → 子句编号↑","at_ms":10.284}
+{"type":"select","step":3,"id":"c_51","queue":{"name":"Q1","size":2},"reason":"猜想距离↑ → 符号数↑ → 子句编号↑","at_ms":10.311}
+{"type":"select","step":4,"id":"c_50","queue":{"name":"Q1","size":1},"reason":"猜想距离↑ → 符号数↑ → 子句编号↑","at_ms":10.33}
+{"type":"node","id":"c_61","parents":["c_50","c_51"],"formula":"tcf(c_61,plain,![X0:$i]:  (~rain(X0)|slippery(path(X0))),inference(superposition,[status(thm)],[c_50,c_51])).","rule":"superposition","role":"derived","at_ms":10.351}
+{"type":"node","id":"c_64","parents":["c_61"],"formula":"tcf(c_64,plain, (~rain(garden)|slippery(path(garden))),inference(instantiation,[status(thm)],[c_61])).","rule":"instantiation","role":"derived","at_ms":10.602}
+{"type":"node","id":"c_65","parents":["c_64","c_52","c_49"],"formula":"tcf(c_65,plain, ($false),inference(prop_impl_just,[status(thm)],[c_64,c_52,c_49])).","rule":"prop_impl_just","role":"contradiction","at_ms":10.602}
+{"type":"finish","status":"unsatisfiable","detail":"iProver: UNSATISFIABLE","root":"c_65"}

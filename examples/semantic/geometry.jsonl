@@ -1,0 +1,6 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Integer dot product","problem":"AB ⟂ BC ?","mode":"proof","selection":"none"}
+{"type":"node","id":"a","formula":"point(a,0,0)","role":"input","parents":[],"rule":"input"}
+{"type":"node","id":"b","formula":"point(b,3,0)","role":"input","parents":[],"rule":"input"}
+{"type":"node","id":"c","formula":"point(c,3,4)","role":"input","parents":[],"rule":"input"}
+{"type":"node","id":"p","formula":"perpendicular(a,b,c)","parents":["a","b","c"],"role":"derived","rule":"dot product"}
+{"type":"finish","status":"proved","root":"p"}

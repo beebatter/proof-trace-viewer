@@ -1,0 +1,44 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"COM001-1","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"d273efa5b8dc26168a2438434d0d9a75c48e37875de146aa7ab8011321feab51","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"succeeds(X0,X1) | ~follows(X0,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.753}
+{"type":"node","id":"2","formula":"succeeds(X0,X1) | ~succeeds(X0,X2) | ~succeeds(X2,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.865}
+{"type":"node","id":"3","formula":"succeeds(X0,X1) | ~has(X1,goto(X2)) | ~labels(X2,X0)","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.913}
+{"type":"node","id":"4","formula":"succeeds(X0,X1) | ~has(X1,ifthen(X2,X0))","rule":"input(axiom)","parents":[],"role":"input","at_ms":7.951}
+{"type":"node","id":"5","formula":"labels(loop,p3)","rule":"input(assumption)","parents":[],"role":"input","at_ms":7.981}
+{"type":"node","id":"6","formula":"has(p3,ifthen(equal_function(register_j,n),p4))","rule":"input(assumption)","parents":[],"role":"input","at_ms":8.009}
+{"type":"node","id":"7","formula":"has(p4,goto(out))","rule":"input(assumption)","parents":[],"role":"input","at_ms":8.038}
+{"type":"node","id":"8","formula":"follows(p5,p4)","rule":"input(assumption)","parents":[],"role":"input","at_ms":8.067}
+{"type":"node","id":"9","formula":"follows(p8,p3)","rule":"input(assumption)","parents":[],"role":"input","at_ms":8.09}
+{"type":"node","id":"10","formula":"has(p8,goto(loop))","rule":"input(assumption)","parents":[],"role":"input","at_ms":8.114}
+{"type":"node","id":"11","formula":"~succeeds(p3,p3)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.137}
+{"type":"select","id":"11","step":1,"at_ms":8.197}
+{"type":"select","id":"5","step":2,"at_ms":8.226}
+{"type":"select","id":"8","step":3,"at_ms":8.25}
+{"type":"select","id":"9","step":4,"at_ms":8.271}
+{"type":"select","id":"7","step":5,"at_ms":8.291}
+{"type":"select","id":"10","step":6,"at_ms":8.31}
+{"type":"select","id":"1","step":7,"formula":"~follows(X0,X1) | succeeds(X0,X1)","at_ms":8.329}
+{"type":"node","id":"12","formula":"succeeds(p5,p4)","rule":"resolution","parents":["1","8"],"role":"derived","at_ms":8.368}
+{"type":"node","id":"13","formula":"succeeds(p8,p3)","rule":"resolution","parents":["1","9"],"role":"derived","at_ms":8.402}
+{"type":"select","id":"6","step":8,"at_ms":8.438}
+{"type":"select","id":"12","step":9,"at_ms":8.458}
+{"type":"select","id":"4","step":10,"formula":"~has(X1,ifthen(X2,X0)) | succeeds(X0,X1)","at_ms":8.477}
+{"type":"node","id":"14","formula":"succeeds(p4,p3)","rule":"resolution","parents":["4","6"],"role":"derived","at_ms":8.51}
+{"type":"select","id":"13","step":11,"at_ms":8.54}
+{"type":"select","id":"2","step":12,"formula":"~succeeds(X2,X1) | ~succeeds(X0,X2) | succeeds(X0,X1)","at_ms":8.56}
+{"type":"node","id":"15","formula":"~succeeds(X0,p5) | succeeds(X0,p4)","rule":"resolution","parents":["2","12"],"role":"derived","at_ms":8.595}
+{"type":"node","id":"16","formula":"~succeeds(X0,p8) | succeeds(X0,p3)","rule":"resolution","parents":["2","13"],"role":"derived","at_ms":8.621}
+{"type":"select","id":"14","step":13,"at_ms":8.653}
+{"type":"node","id":"17","formula":"~succeeds(X0,p4) | succeeds(X0,p3)","rule":"resolution","parents":["14","2"],"role":"derived","at_ms":8.673}
+{"type":"select","id":"3","step":14,"formula":"~has(X1,goto(X2)) | succeeds(X0,X1) | ~labels(X2,X0)","at_ms":8.7}
+{"type":"node","id":"18","formula":"succeeds(X0,p4) | ~labels(out,X0)","rule":"resolution","parents":["3","7"],"role":"derived","at_ms":8.729}
+{"type":"node","id":"19","formula":"succeeds(X0,p8) | ~labels(loop,X0)","rule":"resolution","parents":["3","10"],"role":"derived","at_ms":8.754}
+{"type":"select","id":"18","step":15,"formula":"~labels(out,X0) | succeeds(X0,p4)","at_ms":8.785}
+{"type":"select","id":"19","step":16,"formula":"~labels(loop,X0) | succeeds(X0,p8)","at_ms":8.81}
+{"type":"node","id":"20","formula":"succeeds(p3,p8)","rule":"resolution","parents":["19","5"],"role":"derived","at_ms":8.835}
+{"type":"select","id":"20","step":17,"at_ms":8.863}
+{"type":"node","id":"21","formula":"~succeeds(X0,p3) | succeeds(X0,p8)","rule":"resolution","parents":["20","2"],"role":"derived","at_ms":8.881}
+{"type":"select","id":"15","step":18,"at_ms":8.908}
+{"type":"select","id":"16","step":19,"at_ms":8.928}
+{"type":"node","id":"22","formula":"succeeds(p3,p3)","rule":"resolution","parents":["16","20"],"role":"derived","at_ms":8.946}
+{"type":"node","id":"23","formula":"$false","rule":"forward subsumption resolution","parents":["22","11"],"role":"contradiction","at_ms":8.974}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"23","at_ms":9.259}

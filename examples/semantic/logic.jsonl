@@ -1,0 +1,13 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"lit ?","mode":"search","selection":"activation"}
+{"type":"node","id":"1","formula":"switch_on","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"2","formula":"~switch_on | powered","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"3","formula":"~powered | lit","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"4","formula":"~lit","rule":"input(negated conjecture)","parents":[],"role":"goal"}
+{"type":"node","id":"5","formula":"~powered","rule":"forward subsumption resolution","parents":["3","4"],"role":"derived"}
+{"type":"select","id":"4","step":1}
+{"type":"select","id":"5","step":2}
+{"type":"select","id":"1","step":3}
+{"type":"select","id":"2","step":4}
+{"type":"node","id":"6","formula":"powered","rule":"resolution","parents":["2","1"],"role":"derived"}
+{"type":"node","id":"7","formula":"$false","rule":"forward subsumption resolution","parents":["6","5"],"role":"contradiction"}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"7"}

@@ -1,0 +1,288 @@
+{
+  "schema": "prooftrace/examples-v1",
+  "name": "TPTP",
+  "version": "9.2.1",
+  "credit": "TPTP © 1993–present Geoff Sutcliffe & Christian Suttner",
+  "cases": [
+    {
+      "id": "PUZ047-1",
+      "topic": [
+        "过河谜题",
+        "River crossing"
+      ],
+      "title": [
+        "狼、羊和卷心菜怎样过河？",
+        "How can the wolf, goat and cabbage cross?"
+      ],
+      "original_title": "Taking the wolf, goat, and cabbage across river",
+      "input": {
+        "file": "PUZ047-1.p",
+        "sha256": "160c27e823db7ca3b200f658e3802ef976411294783ca21463f72a4b3ab746d0"
+      },
+      "traces": [
+        {
+          "key": "PUZ047-1",
+          "file": "PUZ047-1-iprover.jsonl",
+          "sha256": "01564cb7dfe322f2a37cba75b5391b427ff5a8938516dfc843f59ea1a20252b3"
+        },
+        {
+          "key": "PUZ047-1-vampire",
+          "file": "PUZ047-1-vampire.jsonl",
+          "sha256": "f292863e2a08d36a8f3f01405aab9c53a4c94c3e243097c3216ff290a4387111"
+        }
+      ]
+    },
+    {
+      "id": "COM001-1",
+      "topic": [
+        "程序验证",
+        "Program verification"
+      ],
+      "title": [
+        "程序能否绕回状态 P3？",
+        "Can the program return to state P3?"
+      ],
+      "original_title": "A program correctness theorem",
+      "input": {
+        "file": "COM001-1.p",
+        "sha256": "d273efa5b8dc26168a2438434d0d9a75c48e37875de146aa7ab8011321feab51"
+      },
+      "traces": [
+        {
+          "key": "COM001-1",
+          "file": "COM001-1-iprover.jsonl",
+          "sha256": "b2c388799dce7fface797832ff0e66b3edfd6d0d8c37985d7c04cac626e1d92a"
+        },
+        {
+          "key": "COM001-1-vampire",
+          "file": "COM001-1-vampire.jsonl",
+          "sha256": "09ed8a3153012dbacb87b3155e084c53d5d4fdb0f90a61b0bcb5b922c4b7df57"
+        }
+      ]
+    },
+    {
+      "id": "GRA001-1",
+      "topic": [
+        "图论",
+        "Graph theory"
+      ],
+      "title": [
+        "带标号图上的奇偶约束",
+        "Parity constraints on a labelled graph"
+      ],
+      "original_title": "Clauses from a labelled graph",
+      "input": {
+        "file": "GRA001-1.p",
+        "sha256": "9c9de331d39d453cccedc7c7ee38584fb933ca0a6983e408d99f5897de808bc8"
+      },
+      "traces": [
+        {
+          "key": "GRA001-1",
+          "file": "GRA001-1-iprover.jsonl",
+          "sha256": "95c55b2a432b0e9c243170da1dafa138fc54b48752bb03a2a91c6ffc4f6dd704"
+        },
+        {
+          "key": "GRA001-1-vampire",
+          "file": "GRA001-1-vampire.jsonl",
+          "sha256": "d1b0b6ca70b653330a8cd22792aa2c90a458ea1ee5038afc1f2e52b43d44ab50"
+        }
+      ]
+    },
+    {
+      "id": "SET045-5",
+      "topic": [
+        "集合论",
+        "Set theory"
+      ],
+      "title": [
+        "存在包含一切集合的集合吗？",
+        "Can one set contain every set?"
+      ],
+      "original_title": "No Universal Set",
+      "input": {
+        "file": "SET045-5.p",
+        "sha256": "72d93daf7d66ecf4b39f333eefe1a566af19e8119593feb536d2935218ea951d"
+      },
+      "traces": [
+        {
+          "key": "SET045-5",
+          "file": "SET045-5-iprover.jsonl",
+          "sha256": "79d2b0b4e528937bd181293b6a5810ba47657e3422d02573714dce28015fa9ec"
+        },
+        {
+          "key": "SET045-5-vampire",
+          "file": "SET045-5-vampire.jsonl",
+          "sha256": "10214bdfda9fb53da4908a5eee5edad342cae9532f9b703269af414e9666a80f"
+        }
+      ]
+    },
+    {
+      "id": "GRP005-1",
+      "topic": [
+        "群论",
+        "Group theory"
+      ],
+      "title": [
+        "非空子集对 xy⁻¹ 封闭，必含单位元吗？",
+        "Does a nonempty subset closed under xy⁻¹ contain the identity?"
+      ],
+      "original_title": "Identity is in this subset of a group",
+      "input": {
+        "file": "GRP005-1.p",
+        "sha256": "984cf8cc04172c36e96e391d41a088be74eb1ebcf9141ee82c2f1f8ca67ff331"
+      },
+      "traces": [
+        {
+          "key": "GRP005-1",
+          "file": "GRP005-1-iprover.jsonl",
+          "sha256": "11718b42dd66ad42c193e18fcc62d6573c5af239999286ef3b00065c2301612b"
+        },
+        {
+          "key": "GRP005-1-vampire",
+          "file": "GRP005-1-vampire.jsonl",
+          "sha256": "64bbe1427302355fbf5ee8ad2e15cc4923a8ed4bff7799d453735eb7f0c631de"
+        }
+      ]
+    },
+    {
+      "id": "NUM016-2",
+      "topic": [
+        "数论",
+        "Number theory"
+      ],
+      "title": [
+        "为什么素数有无穷多个？",
+        "Why are there infinitely many primes?"
+      ],
+      "original_title": "There exist infinitely many primes",
+      "input": {
+        "file": "NUM016-2.p",
+        "sha256": "6d99b70bb76fd12a8fb959c9f1a230ead9dd0e4271dc5a438077b6ce61684874"
+      },
+      "traces": [
+        {
+          "key": "NUM016-2",
+          "file": "NUM016-2-iprover.jsonl",
+          "sha256": "459f84e435ecf8b1af33928417411c69f358f5b7cbd337034a470d5e3344ab8c"
+        },
+        {
+          "key": "NUM016-2-vampire",
+          "file": "NUM016-2-vampire.jsonl",
+          "sha256": "2ad6fdcfe55f12c0ffd67e432599514016bd6126fbe315d120e08a55edf1f098"
+        }
+      ]
+    },
+    {
+      "id": "KRS001-1",
+      "topic": [
+        "知识表示",
+        "Knowledge representation"
+      ],
+      "title": [
+        "概念 E 能有实例吗？",
+        "Can concept E have an instance?"
+      ],
+      "original_title": "Paramasivam problem T-Box 1a",
+      "input": {
+        "file": "KRS001-1.p",
+        "sha256": "37ce83f284ed2bea204723b6e87054956920ef9244dc140dd1ea1fd511f4543d"
+      },
+      "traces": [
+        {
+          "key": "KRS001-1",
+          "file": "KRS001-1-iprover.jsonl",
+          "sha256": "5709c27e01c2d68abdb80fda99ba62ad5c0a6878bb2ecebf87b63dcc1c025369"
+        },
+        {
+          "key": "KRS001-1-vampire",
+          "file": "KRS001-1-vampire.jsonl",
+          "sha256": "243ee7b0e2b18a3367065a48195135ea0d13021d73cbab62c1f7546c6376ca50"
+        }
+      ]
+    },
+    {
+      "id": "LAT259-2",
+      "topic": [
+        "序理论",
+        "Order theory"
+      ],
+      "title": [
+        "偏序中 a ≤ b 且 b ≤ a，能否推出 a = b？",
+        "In a partial order, do a ≤ b and b ≤ a imply a = b?"
+      ],
+      "original_title": "Problem about Tarski's fixed point theorem",
+      "input": {
+        "file": "LAT259-2.p",
+        "sha256": "1db1b788d7fd4062ae7f3416bb36e46d2453f050d94016e4eee536dda50e9ec2"
+      },
+      "traces": [
+        {
+          "key": "LAT259-2",
+          "file": "LAT259-2-iprover.jsonl",
+          "sha256": "0983764c479f5140cc0c2bbfcbe49d678e9e0bacddc81f9e03cfc3b57138ac73"
+        },
+        {
+          "key": "LAT259-2-vampire",
+          "file": "LAT259-2-vampire.jsonl",
+          "sha256": "9c98fe293142c9bde01649041ee1535b646ca67b98223edc3406c5061dc34fc9"
+        }
+      ]
+    },
+    {
+      "id": "MGT002-1",
+      "topic": [
+        "组织理论",
+        "Organization theory"
+      ],
+      "title": [
+        "模型中的组织惯性是否随年龄增加？",
+        "Does inertia increase with age in this model?"
+      ],
+      "original_title": "Structural inertia increases monotonically with age.",
+      "input": {
+        "file": "MGT002-1.p",
+        "sha256": "b05ba03ab6fae7fa6bc9c2d431d668092906feeda31fd9278dec11e3052a9907"
+      },
+      "traces": [
+        {
+          "key": "MGT002-1",
+          "file": "MGT002-1-iprover.jsonl",
+          "sha256": "0a473d7965c429cc1d781b82c5b6350ae14db94ac0eb5f26ad7e5276687de81c"
+        },
+        {
+          "key": "MGT002-1-vampire",
+          "file": "MGT002-1-vampire.jsonl",
+          "sha256": "284acc9a9f1cda8f5fdae73c27b47e434e13408e7f724e5e9b6c4c10a92d5dc9"
+        }
+      ]
+    },
+    {
+      "id": "TOP004-2",
+      "topic": [
+        "拓扑学",
+        "Topology"
+      ],
+      "title": [
+        "由基生成的开集对两两交封闭吗？",
+        "Are the open sets generated by a basis closed under pairwise intersection?"
+      ],
+      "original_title": "Topology generated by a basis forms a topological space, part 4",
+      "input": {
+        "file": "TOP004-2.p",
+        "sha256": "f798b757afb134c2cf3a1b253d86267bd8970978702138e8a617393a65889004"
+      },
+      "traces": [
+        {
+          "key": "TOP004-2",
+          "file": "TOP004-2-iprover.jsonl",
+          "sha256": "6e1b12ea4fc62a8201a8548df22dbcfbb916159986872a1049c83a37fc7d31b5"
+        },
+        {
+          "key": "TOP004-2-vampire",
+          "file": "TOP004-2-vampire.jsonl",
+          "sha256": "0e26995d599aad535ca622cb4c3a5d40790bfe13d34cb2bb7700cf5cb7ac9d7a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"Garden path","mode":"search","selection":"activation"}
+{"type":"node","id":"1","formula":"rain(garden)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"2","formula":"~rain(X0) | wet(path(X0))","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"3","formula":"~wet(X0) | slippery(X0)","rule":"input(axiom)","parents":[],"role":"input"}
+{"type":"node","id":"4","formula":"~slippery(path(garden))","rule":"input(negated conjecture)","parents":[],"role":"goal"}
+{"type":"select","id":"4","step":1}
+{"type":"select","id":"1","step":2}
+{"type":"select","id":"3","step":3}
+{"type":"select","id":"2","step":4,"formula":"wet(path(X0)) | ~rain(X0)"}
+{"type":"node","id":"5","formula":"~rain(X0) | slippery(path(X0))","rule":"resolution","parents":["2","3"],"role":"derived"}
+{"type":"select","id":"5","step":5,"formula":"slippery(path(X0)) | ~rain(X0)"}
+{"type":"node","id":"6","formula":"~rain(garden)","rule":"resolution","parents":["5","4"],"role":"derived"}
+{"type":"node","id":"7","formula":"$false","rule":"forward subsumption resolution","parents":["6","1"],"role":"contradiction"}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"7"}

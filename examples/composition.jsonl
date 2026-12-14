@@ -1,0 +1,10 @@
+{"type":"start","schema":"prooftrace/v1","problem":"Binary relation composition","prover":"Synthetic","mode":"proof","selection":"none"}
+{"type":"node","id":"v","parents":[],"rule":"source","role":"input","formula":"~nimbus(X,Y) | tide(X,Y)"}
+{"type":"node","id":"u","parents":[],"rule":"source","role":"input","formula":"~tide(X,Y) | ~nimbus(Y,Z) | tide(X,Z)"}
+{"type":"node","id":"k","parents":[],"rule":"source","role":"input","formula":"nimbus(alpha,beta)"}
+{"type":"node","id":"q","parents":[],"rule":"source","role":"input","formula":"nimbus(beta,gamma)"}
+{"type":"node","id":"j","parents":[],"rule":"source","role":"input","formula":"nimbus(gamma,delta)"}
+{"type":"node","id":"one","parents":["v","k"],"rule":"derivation","role":"derived","formula":"tide(alpha,beta)"}
+{"type":"node","id":"two","parents":["u","one","q"],"rule":"derivation","role":"derived","formula":"tide(alpha,gamma)"}
+{"type":"node","id":"three","parents":["u","two","j"],"rule":"derivation","role":"derived","formula":"tide(alpha,delta)"}
+{"type":"finish","status":"proved","root":"three","detail":"Synthetic structural example"}

@@ -1,0 +1,27 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"LAT259-2","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"1db1b788d7fd4062ae7f3416bb36e46d2453f050d94016e4eee536dda50e9ec2","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"c_in(c_Pair(v_a,v_b,t_a,t_a),v_r,tc_prod(t_a,t_a))","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.157}
+{"type":"node","id":"2","formula":"c_in(c_Pair(v_b,v_a,t_a,t_a),v_r,tc_prod(t_a,t_a))","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.357}
+{"type":"node","id":"3","formula":"v_a != v_b","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":8.416}
+{"type":"node","id":"5","formula":"~c_Relation_Oantisym(X0,X1) | ~c_in(c_Pair(X2,X3,X1,X1),X0,tc_prod(X1,X1)) | ~c_in(c_Pair(X3,X2,X1,X1),X0,tc_prod(X1,X1)) | X2 = X3","rule":"reorient equations","parents":["4"],"role":"derived","at_ms":8.47}
+{"type":"node","id":"6","formula":"~c_in(X0,c_Tarski_OPartialOrder,tc_Tarski_Opotype_Opotype__ext__type(X1,tc_Product__Type_Ounit)) | c_Relation_Oantisym(c_Tarski_Opotype_Oorder(X0,X1,tc_Product__Type_Ounit),X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.57}
+{"type":"node","id":"7","formula":"c_in(v_cl,c_Tarski_OPartialOrder,tc_Tarski_Opotype_Opotype__ext__type(t_a,tc_Product__Type_Ounit))","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.624}
+{"type":"node","id":"8","formula":"v_r = c_Tarski_Opotype_Oorder(v_cl,t_a,tc_Product__Type_Ounit)","rule":"input(axiom)","parents":[],"role":"input","at_ms":8.669}
+{"type":"select","id":"3","step":1,"at_ms":8.756}
+{"type":"select","id":"1","step":2,"at_ms":8.795}
+{"type":"select","id":"2","step":3,"at_ms":8.83}
+{"type":"select","id":"7","step":4,"at_ms":8.862}
+{"type":"select","id":"8","step":5,"at_ms":8.892}
+{"type":"select","id":"6","step":6,"at_ms":8.922}
+{"type":"node","id":"9","formula":"c_Relation_Oantisym(c_Tarski_Opotype_Oorder(v_cl,t_a,tc_Product__Type_Ounit),t_a)","rule":"resolution","parents":["6","7"],"role":"derived","at_ms":8.953}
+{"type":"node","id":"10","formula":"c_Relation_Oantisym(v_r,t_a)","rule":"forward demodulation","parents":["9","8"],"role":"derived","at_ms":8.997}
+{"type":"select","id":"10","step":7,"at_ms":9.046}
+{"type":"select","id":"5","step":8,"formula":"~c_in(c_Pair(X3,X2,X1,X1),X0,tc_prod(X1,X1)) | ~c_in(c_Pair(X2,X3,X1,X1),X0,tc_prod(X1,X1)) | ~c_Relation_Oantisym(X0,X1) | X2 = X3","at_ms":9.086}
+{"type":"node","id":"11","formula":"~c_in(c_Pair(v_b,v_a,t_a,t_a),v_r,tc_prod(t_a,t_a)) | ~c_Relation_Oantisym(v_r,t_a) | v_a = v_b","rule":"resolution","parents":["5","1"],"role":"derived","at_ms":9.159}
+{"type":"node","id":"12","formula":"~c_in(c_Pair(v_a,v_b,t_a,t_a),v_r,tc_prod(t_a,t_a)) | ~c_Relation_Oantisym(v_r,t_a) | v_a = v_b","rule":"resolution","parents":["5","2"],"role":"derived","at_ms":9.287}
+{"type":"node","id":"13","formula":"~c_Relation_Oantisym(v_r,t_a) | v_a = v_b","rule":"forward subsumption resolution","parents":["12","1"],"role":"derived","at_ms":9.348}
+{"type":"node","id":"14","formula":"~c_Relation_Oantisym(v_r,t_a) | v_a = v_b","rule":"forward subsumption resolution","parents":["11","2"],"role":"derived","at_ms":9.395}
+{"type":"node","id":"15","formula":"v_a = v_b","rule":"forward subsumption resolution","parents":["13","10"],"role":"derived","at_ms":9.432}
+{"type":"node","id":"16","formula":"v_a = v_b","rule":"forward subsumption resolution","parents":["14","10"],"role":"derived","at_ms":9.468}
+{"type":"node","id":"17","formula":"$false","rule":"forward subsumption resolution","parents":["15","3"],"role":"contradiction","at_ms":9.5}
+{"type":"node","id":"4","formula":"~c_Relation_Oantisym(X0,X1) | ~c_in(c_Pair(X2,X3,X1,X1),X0,tc_prod(X1,X1)) | ~c_in(c_Pair(X3,X2,X1,X1),X0,tc_prod(X1,X1)) | X3 = X2","rule":"input(axiom)","parents":[],"role":"input","at_ms":9.56}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"17","at_ms":9.956}

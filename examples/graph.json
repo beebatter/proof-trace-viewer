@@ -1,0 +1,14 @@
+{
+  "problem": "Pip 是动物吗？",
+  "prover": "Rules",
+  "nodes": [
+    {"id": 1, "formula": "owl(pip)", "label": "Pip 是猫头鹰"},
+    {"id": 2, "formula": "owl(X) => animal(X)", "label": "猫头鹰都是动物"},
+    {"id": 3, "formula": "animal(pip)", "parents": [1, 2], "rule": "apply"}
+  ],
+  "selections": [
+    {"id": 1, "step": 1, "queue": {"name": "FIFO", "rank": 1, "size": 2}}
+  ],
+  "status": "proved",
+  "root": 3
+}

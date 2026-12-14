@@ -1,0 +1,80 @@
+{"type":"start","schema":"prooftrace/v1","prover":"Vampire","problem":"MGT002-1","mode":"search","selection":"activation","x-experiment":{"budget_s":20,"strategy":"vampire/avatar-off","intervention":"none","collection":"saturation-stdout/v1+raw","input_sha256":"b05ba03ab6fae7fa6bc9c2d431d668092906feeda31fd9278dec11e3052a9907","solver_sha256":"c929a742ace288af35fbcf047ca1b4508dc7dd25a721bc40c3f6e18abf7ae963"},"at_ms":0.0}
+{"type":"node","id":"1","formula":"~organization(X0,X1) | reproducibility(X0,sk1(X1,X0),X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":9.815}
+{"type":"node","id":"2","formula":"~reorganization_free(X0,X1,X2) | reorganization_free(X0,X1,X1)","rule":"input(axiom)","parents":[],"role":"input","at_ms":9.999}
+{"type":"node","id":"3","formula":"~reorganization_free(X0,X1,X2) | reorganization_free(X0,X2,X2)","rule":"input(axiom)","parents":[],"role":"input","at_ms":10.063}
+{"type":"node","id":"4","formula":"~organization(X0,X1) | ~organization(X2,X3) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(X2,X3,X3) | ~reproducibility(X0,X4,X1) | ~reproducibility(X2,X5,X3) | ~inertia(X0,X6,X1) | ~inertia(X2,X7,X3) | ~greater(X5,X4) | greater(X7,X6)","rule":"input(assumption)","parents":[],"role":"input","at_ms":10.11}
+{"type":"node","id":"5","formula":"~organization(X0,X1) | ~organization(X2,X3) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(X2,X3,X3) | ~reproducibility(X0,X4,X1) | ~reproducibility(X2,X5,X3) | ~inertia(X0,X6,X1) | ~inertia(X2,X7,X3) | ~greater(X7,X6) | greater(X5,X4)","rule":"input(assumption)","parents":[],"role":"input","at_ms":10.167}
+{"type":"node","id":"6","formula":"~organization(X0,X1) | ~organization(X0,X2) | ~reorganization_free(X0,X1,X2) | ~reproducibility(X0,X3,X1) | ~reproducibility(X0,X4,X2) | ~greater(X2,X1) | greater(X4,X3)","rule":"input(assumption)","parents":[],"role":"input","at_ms":10.211}
+{"type":"node","id":"7","formula":"organization(sk2,sk5)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.251}
+{"type":"node","id":"8","formula":"organization(sk2,sk6)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.29}
+{"type":"node","id":"9","formula":"reorganization_free(sk2,sk5,sk6)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.329}
+{"type":"node","id":"10","formula":"inertia(sk2,sk3,sk5)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.366}
+{"type":"node","id":"11","formula":"inertia(sk2,sk4,sk6)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.4}
+{"type":"node","id":"12","formula":"greater(sk6,sk5)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.433}
+{"type":"node","id":"13","formula":"~greater(sk4,sk3)","rule":"input(negated conjecture)","parents":[],"role":"goal","at_ms":10.465}
+{"type":"select","id":"7","step":1,"at_ms":10.567}
+{"type":"select","id":"8","step":2,"at_ms":10.608}
+{"type":"select","id":"12","step":3,"at_ms":10.642}
+{"type":"select","id":"13","step":4,"at_ms":10.672}
+{"type":"select","id":"9","step":5,"at_ms":10.701}
+{"type":"select","id":"10","step":6,"at_ms":10.73}
+{"type":"select","id":"11","step":7,"at_ms":10.759}
+{"type":"select","id":"2","step":8,"at_ms":10.791}
+{"type":"node","id":"14","formula":"reorganization_free(sk2,sk5,sk5)","rule":"resolution","parents":["2","9"],"role":"derived","at_ms":10.824}
+{"type":"select","id":"14","step":9,"at_ms":10.878}
+{"type":"node","id":"15","formula":"reorganization_free(sk2,sk5,sk5)","rule":"resolution","parents":["14","2"],"role":"derived","at_ms":10.907}
+{"type":"select","id":"3","step":10,"at_ms":10.943}
+{"type":"node","id":"16","formula":"reorganization_free(sk2,sk6,sk6)","rule":"resolution","parents":["3","9"],"role":"derived","at_ms":10.973}
+{"type":"node","id":"17","formula":"reorganization_free(sk2,sk5,sk5)","rule":"resolution","parents":["3","14"],"role":"derived","at_ms":11.011}
+{"type":"select","id":"16","step":11,"at_ms":11.053}
+{"type":"node","id":"18","formula":"reorganization_free(sk2,sk6,sk6)","rule":"resolution","parents":["16","3"],"role":"derived","at_ms":11.081}
+{"type":"node","id":"19","formula":"reorganization_free(sk2,sk6,sk6)","rule":"resolution","parents":["16","2"],"role":"derived","at_ms":11.116}
+{"type":"select","id":"1","step":12,"formula":"reproducibility(X0,sk1(X1,X0),X1) | ~organization(X0,X1)","at_ms":11.149}
+{"type":"select","id":"6","step":13,"formula":"~reorganization_free(X0,X1,X2) | ~organization(X0,X2) | ~organization(X0,X1) | ~reproducibility(X0,X3,X1) | ~reproducibility(X0,X4,X2) | ~greater(X2,X1) | greater(X4,X3)","at_ms":11.211}
+{"type":"node","id":"20","formula":"~organization(sk2,sk6) | ~organization(sk2,sk5) | ~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk5) | greater(X1,X0)","rule":"resolution","parents":["6","9"],"role":"derived","at_ms":11.28}
+{"type":"node","id":"21","formula":"~organization(sk2,sk5) | ~organization(sk2,sk5) | ~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk5) | ~greater(sk5,sk5) | greater(X1,X0)","rule":"resolution","parents":["6","14"],"role":"derived","at_ms":11.321}
+{"type":"node","id":"22","formula":"~organization(sk2,sk6) | ~organization(sk2,sk6) | ~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk6) | greater(X1,X0)","rule":"resolution","parents":["6","16"],"role":"derived","at_ms":11.359}
+{"type":"node","id":"23","formula":"~organization(sk2,sk6) | ~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk6) | greater(X1,X0)","rule":"duplicate literal removal","parents":["22"],"role":"derived","at_ms":11.405}
+{"type":"node","id":"24","formula":"~organization(sk2,sk5) | ~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk5) | ~greater(sk5,sk5) | greater(X1,X0)","rule":"duplicate literal removal","parents":["21"],"role":"derived","at_ms":11.451}
+{"type":"node","id":"25","formula":"~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk6) | greater(X1,X0)","rule":"forward subsumption resolution","parents":["23","8"],"role":"derived","at_ms":11.511}
+{"type":"node","id":"26","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk5) | ~greater(sk5,sk5) | greater(X1,X0)","rule":"forward subsumption resolution","parents":["24","7"],"role":"derived","at_ms":11.649}
+{"type":"node","id":"27","formula":"~organization(sk2,sk5) | ~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk5) | greater(X1,X0)","rule":"forward subsumption resolution","parents":["20","8"],"role":"derived","at_ms":11.713}
+{"type":"node","id":"28","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~greater(sk6,sk5) | greater(X1,X0)","rule":"forward subsumption resolution","parents":["27","7"],"role":"derived","at_ms":11.782}
+{"type":"node","id":"29","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | greater(X1,X0)","rule":"forward subsumption resolution","parents":["28","12"],"role":"derived","at_ms":11.821}
+{"type":"select","id":"4","step":14,"formula":"~inertia(X2,X7,X3) | ~organization(X2,X3) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(X2,X3,X3) | ~reproducibility(X0,X4,X1) | ~reproducibility(X2,X5,X3) | ~inertia(X0,X6,X1) | ~organization(X0,X1) | ~greater(X5,X4) | greater(X7,X6)","at_ms":11.867}
+{"type":"node","id":"30","formula":"~organization(sk2,sk5) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk5,sk5) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk3,X4)","rule":"resolution","parents":["4","10"],"role":"derived","at_ms":11.964}
+{"type":"node","id":"31","formula":"~organization(sk2,sk6) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk6,sk6) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk4,X4)","rule":"resolution","parents":["4","11"],"role":"derived","at_ms":12.013}
+{"type":"node","id":"32","formula":"~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk6,sk6) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk4,X4)","rule":"forward subsumption resolution","parents":["31","8"],"role":"derived","at_ms":12.052}
+{"type":"node","id":"33","formula":"~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk5,sk5) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk3,X4)","rule":"forward subsumption resolution","parents":["30","7"],"role":"derived","at_ms":12.102}
+{"type":"node","id":"34","formula":"~reorganization_free(X0,X1,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk4,X4)","rule":"forward subsumption resolution","parents":["32","16"],"role":"derived","at_ms":12.145}
+{"type":"node","id":"35","formula":"~reorganization_free(X0,X1,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk3,X4)","rule":"forward subsumption resolution","parents":["33","14"],"role":"derived","at_ms":12.195}
+{"type":"select","id":"29","step":15,"formula":"~reproducibility(sk2,X1,sk6) | ~reproducibility(sk2,X0,sk5) | greater(X1,X0)","at_ms":12.246}
+{"type":"node","id":"36","formula":"~reproducibility(sk2,X0,sk5) | greater(sk1(sk6,sk2),X0) | ~organization(sk2,sk6)","rule":"resolution","parents":["29","1"],"role":"derived","at_ms":12.296}
+{"type":"node","id":"37","formula":"~reproducibility(sk2,X0,sk5) | greater(sk1(sk6,sk2),X0)","rule":"forward subsumption resolution","parents":["36","8"],"role":"derived","at_ms":12.332}
+{"type":"select","id":"5","step":16,"formula":"~inertia(X2,X7,X3) | ~organization(X2,X3) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(X2,X3,X3) | ~reproducibility(X0,X4,X1) | ~reproducibility(X2,X5,X3) | ~inertia(X0,X6,X1) | ~organization(X0,X1) | ~greater(X7,X6) | greater(X5,X4)","at_ms":12.371}
+{"type":"node","id":"38","formula":"~organization(sk2,sk5) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk5,sk5) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk3,X4) | greater(X3,X2)","rule":"resolution","parents":["5","10"],"role":"derived","at_ms":12.444}
+{"type":"node","id":"39","formula":"~organization(sk2,sk6) | ~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk6,sk6) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk4,X4) | greater(X3,X2)","rule":"resolution","parents":["5","11"],"role":"derived","at_ms":12.483}
+{"type":"node","id":"40","formula":"~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk6,sk6) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk4,X4) | greater(X3,X2)","rule":"forward subsumption resolution","parents":["39","8"],"role":"derived","at_ms":12.521}
+{"type":"node","id":"41","formula":"~reorganization_free(X0,X1,X1) | ~reorganization_free(sk2,sk5,sk5) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk3,X4) | greater(X3,X2)","rule":"forward subsumption resolution","parents":["38","7"],"role":"derived","at_ms":12.556}
+{"type":"node","id":"42","formula":"~reorganization_free(X0,X1,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk4,X4) | greater(X3,X2)","rule":"forward subsumption resolution","parents":["40","16"],"role":"derived","at_ms":12.592}
+{"type":"node","id":"43","formula":"~reorganization_free(X0,X1,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~inertia(X0,X4,X1) | ~organization(X0,X1) | ~greater(sk3,X4) | greater(X3,X2)","rule":"forward subsumption resolution","parents":["41","14"],"role":"derived","at_ms":12.626}
+{"type":"select","id":"37","step":17,"formula":"greater(sk1(sk6,sk2),X0) | ~reproducibility(sk2,X0,sk5)","at_ms":12.682}
+{"type":"select","id":"34","step":18,"formula":"~inertia(X0,X4,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk6) | ~reorganization_free(X0,X1,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk4,X4)","at_ms":12.722}
+{"type":"node","id":"44","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~reorganization_free(sk2,sk5,sk5) | ~organization(sk2,sk5) | ~greater(X1,X0) | greater(sk4,sk3)","rule":"resolution","parents":["34","10"],"role":"derived","at_ms":12.781}
+{"type":"node","id":"45","formula":"~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~reorganization_free(sk2,sk6,sk6) | ~organization(sk2,sk6) | ~greater(X1,X0) | greater(sk4,sk4)","rule":"resolution","parents":["34","11"],"role":"derived","at_ms":12.819}
+{"type":"node","id":"46","formula":"~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~organization(sk2,sk6) | ~greater(X1,X0) | greater(sk4,sk4)","rule":"forward subsumption resolution","parents":["45","16"],"role":"derived","at_ms":12.856}
+{"type":"node","id":"47","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~reorganization_free(sk2,sk5,sk5) | ~organization(sk2,sk5) | greater(sk4,sk3)","rule":"forward subsumption resolution","parents":["44","29"],"role":"derived","at_ms":12.889}
+{"type":"node","id":"48","formula":"~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk6) | ~greater(X1,X0) | greater(sk4,sk4)","rule":"forward subsumption resolution","parents":["46","8"],"role":"derived","at_ms":12.923}
+{"type":"node","id":"49","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | ~organization(sk2,sk5) | greater(sk4,sk3)","rule":"forward subsumption resolution","parents":["47","14"],"role":"derived","at_ms":12.955}
+{"type":"node","id":"50","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6) | greater(sk4,sk3)","rule":"forward subsumption resolution","parents":["49","7"],"role":"derived","at_ms":12.995}
+{"type":"node","id":"51","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk6)","rule":"forward subsumption resolution","parents":["50","13"],"role":"derived","at_ms":13.027}
+{"type":"select","id":"51","step":19,"formula":"~reproducibility(sk2,X1,sk6) | ~reproducibility(sk2,X0,sk5)","at_ms":13.065}
+{"type":"node","id":"52","formula":"~reproducibility(sk2,X0,sk5) | ~organization(sk2,sk6)","rule":"resolution","parents":["51","1"],"role":"derived","at_ms":13.103}
+{"type":"node","id":"53","formula":"~reproducibility(sk2,X0,sk5)","rule":"forward subsumption resolution","parents":["52","8"],"role":"derived","at_ms":13.134}
+{"type":"select","id":"35","step":20,"formula":"~inertia(X0,X4,X1) | ~reproducibility(X0,X2,X1) | ~reproducibility(sk2,X3,sk5) | ~reorganization_free(X0,X1,X1) | ~organization(X0,X1) | ~greater(X3,X2) | greater(sk3,X4)","at_ms":13.17}
+{"type":"node","id":"54","formula":"~reproducibility(sk2,X0,sk5) | ~reproducibility(sk2,X1,sk5) | ~reorganization_free(sk2,sk5,sk5) | ~organization(sk2,sk5) | ~greater(X1,X0) | greater(sk3,sk3)","rule":"resolution","parents":["35","10"],"role":"derived","at_ms":13.232}
+{"type":"node","id":"55","formula":"~reproducibility(sk2,X0,sk6) | ~reproducibility(sk2,X1,sk5) | ~reorganization_free(sk2,sk6,sk6) | ~organization(sk2,sk6) | ~greater(X1,X0) | greater(sk3,sk4)","rule":"resolution","parents":["35","11"],"role":"derived","at_ms":13.272}
+{"type":"select","id":"53","step":21,"at_ms":13.306}
+{"type":"node","id":"56","formula":"~organization(sk2,sk5)","rule":"resolution","parents":["53","1"],"role":"derived","at_ms":13.335}
+{"type":"node","id":"57","formula":"$false","rule":"forward subsumption resolution","parents":["56","7"],"role":"contradiction","at_ms":13.366}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable. Solver-reported refutation.","root":"57","at_ms":14.033}

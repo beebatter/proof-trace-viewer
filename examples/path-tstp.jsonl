@@ -1,0 +1,9 @@
+{"type":"start","schema":"prooftrace/v1","prover":"TSTP","problem":"Garden path","mode":"proof","selection":"none"}
+{"type":"node","id":"f1","role":"input","formula":"(\n  rain(garden))","rule":"input","parents":[]}
+{"type":"node","id":"f2","role":"input","formula":"(\n  ( ! [X0] : (wet(path(X0)) | ~rain(X0)) ))","rule":"input","parents":[]}
+{"type":"node","id":"f3","role":"input","formula":"(\n  ( ! [X0] : (~wet(X0) | slippery(X0)) ))","rule":"input","parents":[]}
+{"type":"node","id":"f4","role":"goal","formula":"(\n  ~slippery(path(garden)))","rule":"input","parents":[]}
+{"type":"node","id":"f5","role":"derived","formula":"(\n  ( ! [X0] : (slippery(path(X0)) | ~rain(X0)) ))","rule":"resolution","parents":["f2","f3"]}
+{"type":"node","id":"f6","role":"derived","formula":"(\n  ~rain(garden))","rule":"resolution","parents":["f5","f4"]}
+{"type":"node","id":"f7","role":"contradiction","formula":"(\n  $false)","rule":"forward_subsumption_resolution","parents":["f6","f1"]}
+{"type":"finish","status":"unsatisfiable","detail":"SZS Unsatisfiable, proof text only","root":"f7"}

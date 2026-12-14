@@ -1,0 +1,91 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.12", "3.14"]
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check decision analysis
+        shell: bash
+        run: node --test tests/*.test.js
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+      - name: Install a local wheel in an empty environment and exercise CLI, SDK and HTTP
+        run: |
+          python -m pip wheel --wheel-dir wheel --no-deps .
+          python tools/platform_check.py --wheel wheel --output result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: install-${{ matrix.os }}-${{ matrix.python }}
+          path: result.json
+          if-no-files-found: error
+
+  browser:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.66.0 jsonschema
+          python -m playwright install --with-deps ${{ matrix.engine }}
+          python -m pip wheel --wheel-dir wheel --no-deps .
+      - name: Test the installed viewer, interrupted HTTP and compressed offline reports
+        run: python tools/platform_check.py --wheel wheel --browser ${{ matrix.engine }} --output result.json
+      - name: Check comparison, evidence and batch drilldown in the offline viewer
+        run: python tools/experiments_check.py --browser ${{ matrix.engine }}
+      - name: Open public examples and verify their offline downloads
+        run: python tools/gallery_check.py --browser ${{ matrix.engine }}
+      - name: Check opt-in local launch, cancellation and recovery with fixture providers
+        run: python tools/runtime_check.py --browser ${{ matrix.engine }}
+      - name: Test server restart and conflicting replacement
+        run: python tools/reconnect_check.py --browser ${{ matrix.engine }}
+      - name: Check protocol, HTTP follow and offline linked views
+        if: matrix.engine == 'chromium' && matrix.os == 'ubuntu-latest'
+        run: |
+          python tools/protocol_check.py
+          python tools/follow_check.py
+          python tools/scale_check.py
+      - name: Check browser history, storage denial and quota failures
+        if: matrix.engine == 'chromium' && matrix.os == 'ubuntu-latest'
+        run: python tools/storage_check.py --channel chromium
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viewer-${{ matrix.os }}-${{ matrix.engine }}
+          path: result.json
+          if-no-files-found: error
