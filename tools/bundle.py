@@ -29,7 +29,7 @@ tests/protocol_cases.json tests/test_protocol.py tests/test_producer.py tests/te
 tools/protocol_check.py tools/interaction_check.py docs/producer.md docs/live.md
 LICENSE README.md CONTRIBUTING.md pyproject.toml .gitignore .github/workflows/tests.yml
 docs/protocol.md docs/README.en.md docs/README.zh-CN.md
-docs/screenshots/problem-gallery.png docs/screenshots/iprover-replay.png docs/screenshots/proof-comparison.png docs/screenshots/first-divergence-en.png schema/event.schema.json tools/bundle.py
+docs/media/problem-gallery.png docs/media/iprover-replay.png docs/media/proof-comparison.png docs/media/first-divergence-en.png schema/event.schema.json tools/bundle.py
 examples/path.p examples/garden.p examples/producer.py examples/path-vampire.jsonl
 examples/path-iprover.jsonl examples/path-tstp.jsonl
 prooftrace/__init__.py prooftrace/__main__.py prooftrace/protocol.py prooftrace/server.py
