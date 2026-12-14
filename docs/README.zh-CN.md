@@ -1,13 +1,21 @@
 # Proof Trace
 
-**快速体验：** 从 [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/tag/v1.0.0rc15) 下载 `Proof-Trace.html`，双击打开，不用装证明器。点「选题」里的 **PUZ047-1 → 对照**，可以沿各自时间线查看 iProver 与 Vampire 的公开轨迹。若要看首次选句分歧，导入同一问题的两份同类型选句记录；不同事件单位不会被强行对齐。
+**自动定理证明器下一步选了哪条子句？它最后用上了这条子句吗？** 在浏览器中回放 iProver 和 Vampire 的搜索过程，沿依赖关系回溯最终证明。
+
+[在线体验](https://beebatter.github.io/proof-trace-viewer/?lang=zh) · [观看演示](https://github.com/beebatter/proof-trace-viewer/releases/latest/download/Proof-Trace-Demo.mp4) · [下载离线版](https://github.com/beebatter/proof-trace-viewer/releases/latest) · [English](../README.md)
+
+![iProver 回放：公式与依赖关系](media/iprover-replay.png)
+
+**从过河问题开始：** 两份证明都包含 16 个节点，但按子句结构匹配，只有 12 种公式结构重合。[打开双轨对照](https://beebatter.github.io/proof-trace-viewer/?demo=PUZ047-1&view=compare&match=structure&lang=zh) · [复现分析（英文）](CASE-STUDY.md) · [引用本软件](../CITATION.cff)
+
+**快速体验：** 从 [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/latest) 下载 `Proof-Trace.html`，双击打开，不用装证明器。点「选题」里的 **PUZ047-1 → 对照**，可以沿各自时间线查看 iProver 与 Vampire 的公开轨迹。若要看首次选句分歧，导入同一问题的两份同类型选句记录；不同事件单位不会被强行对齐。
 
 这是独立的搜索轨迹工具，不是 iProver 官方发行版，也不负责独立验证证明。代码用 MIT；公开题目和轨迹的来源见 [样例说明](../examples/recordings/NOTICE.md)。
 
 
 [搜索演化、决策与证明依赖](exploration.md#中文) · [大图与恢复](scale.md) · [浏览器历史存储](history.md) · [跨平台验收](platforms.md)
 
-[English](../README.md) · [独立运行](live.md) · [Python SDK](producer.md) · [数学图解与扩展](semantics.md) · [接入与适配器](adapters.md) · [事件协议与示例](protocol.md) · [贡献指南](../CONTRIBUTING.md) · [MIT](../LICENSE)
+[独立运行](live.md) · [Python SDK](producer.md) · [数学图解与扩展](semantics.md) · [接入与适配器](adapters.md) · [事件协议与示例](protocol.md) · [贡献指南](../CONTRIBUTING.md) · [MIT](../LICENSE)
 
 Proof Trace 在本地浏览器中显示证明器如何展开搜索。沿时间轴看它先处理了哪条公式，沿引用箭头查这条公式从何而来。首次打开默认英文，点顶栏 **中文** 或用 `?lang=zh` 切换。
 
@@ -31,8 +39,6 @@ prooftrace workbench --open
 - **定位**　全局图的蓝箭头标出当前公式的直接依据所在组。点组内成员看分支，切到逐步视图核对当次公式，再点“公式与变量”追踪变量。
 - **核查**　展开“完整证据”查看数学图解、局部引用和原始事件。导入第二条轨迹后可双轨对照。
 - **续看**　在单轨页点“保留到本机”，等到显示“已保留”。下次用同一浏览器配置和同一网址打开“记录 → 本机保留”，选择轨迹，回到上次保存的步骤和视图。
-
-![iProver 回放：公式与依赖关系](media/iprover-replay.png)
 
 首页可直接选 [10 道 TPTP 9.2.1 公开题](../examples/recordings/NOTICE.md)。点数字打开某一证明器的完整记录，点柱子跳到当步，点“原题”下载原始文件。高柱表示这一步处理的子句被最终证明引用。点击列名按选句数或激活数排序。查看轨迹时，点顶栏的“选题”可换题。教学样例仍在“记录”中，导入文件和示例分开管理。
 

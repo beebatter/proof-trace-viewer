@@ -27,7 +27,7 @@ tools/soak_check.py docs/scale.md
 prooftrace/event.schema.json prooftrace/producer.py prooftrace/adapters/interactive.py
 tests/protocol_cases.json tests/test_protocol.py tests/test_producer.py tests/test_interactive.py
 tools/protocol_check.py tools/interaction_check.py docs/producer.md docs/live.md
-LICENSE README.md CONTRIBUTING.md pyproject.toml .gitignore .github/workflows/tests.yml
+LICENSE CITATION.cff README.md CONTRIBUTING.md docs/CASE-STUDY.md docs/media/social-preview.png pyproject.toml .gitignore .github/workflows/tests.yml
 docs/protocol.md docs/README.en.md docs/README.zh-CN.md
 docs/media/problem-gallery.png docs/media/iprover-replay.png docs/media/proof-comparison.png docs/media/first-divergence-en.png schema/event.schema.json tools/bundle.py
 examples/path.p examples/garden.p examples/producer.py examples/path-vampire.jsonl
@@ -75,7 +75,7 @@ def main():
     files = release_files()
     output.mkdir(exist_ok=True, parents=True)
     (output / "Proof-Trace.html").write_text(offline(), encoding="utf-8")
-    name = "proof-trace-viewer-1.0.0rc15"
+    name = "proof-trace-viewer-1.0.0"
     with ZipFile(output / f"{name}.zip", "w", compression=ZIP_DEFLATED) as z:
         for rel in files:
             path = BASE / rel

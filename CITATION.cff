@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use Proof Trace in your research."
+title: "Proof Trace: A browser-based search trace viewer for automated theorem proving"
+type: software
+authors:
+  - name: "beebatter"
+repository-code: "https://github.com/beebatter/proof-trace-viewer"
+url: "https://beebatter.github.io/proof-trace-viewer/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-14"

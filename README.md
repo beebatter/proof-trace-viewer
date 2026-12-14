@@ -1,12 +1,20 @@
 # Proof Trace
 
-**Quick start:** Download `Proof-Trace.html` from [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/tag/v1.0.0rc15) and open it in a browser. No prover installation is needed. Under **Examples**, choose **PUZ047-1 → Compare** to explore public iProver and Vampire recordings on their respective timelines. To inspect the first selection divergence, import two recordings of the same problem with compatible selection events. The viewer does not force unlike event types onto the same timeline.
+**Which clause did the prover select next? Did it make it into the proof?** Replay iProver and Vampire searches in your browser and follow dependencies back from the final proof.
+
+[Try the live demo](https://beebatter.github.io/proof-trace-viewer/) · [Watch the walkthrough](https://github.com/beebatter/proof-trace-viewer/releases/latest/download/Proof-Trace-Demo.mp4) · [Download offline](https://github.com/beebatter/proof-trace-viewer/releases/latest) · [简体中文](docs/README.zh-CN.md)
+
+![iProver replay with the dependency graph and recorded formula](docs/media/iprover-replay.png)
+
+**Start with the river-crossing puzzle:** Both proofs have 16 nodes, but only 12 formula structures are shared. [Compare the runs](https://beebatter.github.io/proof-trace-viewer/?demo=PUZ047-1&view=compare&match=structure) · [Reproduce the analysis](docs/CASE-STUDY.md) · [Cite this software](CITATION.cff)
+
+**Quick start:** Download `Proof-Trace.html` from [GitHub Releases](https://github.com/beebatter/proof-trace-viewer/releases/latest) and open it in a browser. No prover installation is needed. Under **Examples**, choose **PUZ047-1 → Compare** to explore public iProver and Vampire recordings on their respective timelines. To inspect the first selection divergence, import two recordings of the same problem with compatible selection events. The viewer does not force unlike event types onto the same timeline.
 
 Proof Trace is an independent search-trace viewer, not an official iProver distribution or an independent proof checker. The code is MIT licensed. See the [recording notice](examples/recordings/NOTICE.md) for the provenance of the public problems and traces.
 
 [Search evolution, decisions and proof dependencies](docs/exploration.md) · [Large traces and recovery](docs/scale.md) · [Browser history storage](docs/history.md) · [Platform checks](docs/platforms.md)
 
-[简体中文](docs/README.zh-CN.md) · [Standalone usage](docs/live.md) · [Python SDK](docs/producer.md) · [Mathematical diagrams and extensions](docs/semantics.md) · [Adapters](docs/adapters.md) · [Event protocol and examples](docs/protocol.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[Standalone usage](docs/live.md) · [Python SDK](docs/producer.md) · [Mathematical diagrams and extensions](docs/semantics.md) · [Adapters](docs/adapters.md) · [Event protocol and examples](docs/protocol.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 Proof Trace shows how a prover searches, entirely in your local browser. Follow the timeline to see which formula was processed next, then follow the dependency arrows to see where it came from. The interface defaults to English. Use **中文** in the header or add `?lang=zh` to switch to Chinese.
 
@@ -30,8 +38,6 @@ Open **Proof-Trace.html**, or open the source [index.html](prooftrace/web/index.
 - **Navigate:** In the overview, blue arrows identify groups containing direct premises of the current formula. Select a group member to inspect its branch, open the step view to check the recorded formula, or use **Terms** to trace a variable.
 - **Inspect:** Expand the evidence panel for mathematical diagrams, local references and the raw event timeline. Import a second trace to compare runs.
 - **Resume:** In the single-trace view, select **Keep locally** and wait for confirmation. Open the same address in the same browser profile, then select the trace under **Records → Saved in this browser** to restore the saved step and view.
-
-![iProver replay with the dependency graph and recorded formula](docs/media/iprover-replay.png)
 
 The start page includes [ten public TPTP 9.2.1 problems](examples/recordings/NOTICE.md). Click a count to open the prover's full recording, a tick to jump to its step, or **File** to download the original problem. Taller ticks indicate clauses cited by the reported proof. Click a column heading to sort by selections or activations. The **Examples** button in the header lets you switch problems. Teaching examples remain under **Records**; imported files are managed separately.
 
