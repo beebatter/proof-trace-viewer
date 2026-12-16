@@ -30,6 +30,12 @@ def trace(path, variant=False):
     return rows
 
 
+def selected_formulas(rows):
+    nodes = {r["id"]: r["formula"] for r in rows if r["type"] == "node"}
+    return {r["step"]: r.get("formula", nodes[r["id"]])
+            for r in rows if r["type"] == "select"}
+
+
 def check(page, directory):
     errors=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
@@ -37,24 +43,39 @@ def check(page, directory):
     q=page.locator
     a,b=directory/"lhs.jsonl",directory/"rhs.jsonl"
     viewer=directory/"pair.html"
-    viewer.write_text(offline(trace(a),trace(b,True)),encoding="utf8")
+    lanes=trace(a),trace(b,True)
+    viewer.write_text(offline(*lanes),encoding="utf8")
+    formulas=[selected_formulas(rows) for rows in lanes]
     batch=Dataset(pairs=[(a,b)]).analyze(mode="structure")
+    expected=batch["pairs"][0]
+    split=expected["first_divergence"]
+    exact=expected["first_exact_divergence"]
+    derivation=expected["inference"]["first_difference"]
+
+    def check_previews(pinned, current):
+        # The first split stays pinned while the inspection cursor moves.
+        expect(q(".pt-split-evidence .pt-preview")).to_have_text([f[pinned] for f in formulas])
+        expect(q(".pt-grid .pt-preview")).to_have_text([f[current] for f in formulas])
+
     result=directory/"result.json"
     result.write_text(json.dumps(batch),encoding="utf8")
     page.goto(viewer.as_uri()+"?lang=en")
     expect(q(".xp-audit")).to_have_attribute("data-status","consistent")
     expect(q(".pt-anchors")).to_contain_text("First split #1")
+    check_previews(exact, exact)
     q("#match-mode").select_option("structure")
     expect(q(".pt-anchors")).to_contain_text("First split #3")
     expect(q(".pt-anchors")).to_contain_text("First text difference #1")
     expect(q(".xp-strip output")).to_contain_text("Text fallback 2")
-    expect(q(".pt-preview").first).to_have_text("q(Y)|p(Y)")
-    q('.pt-anchors button[data-step="2"]').click()
+    check_previews(split, exact)
+    q(f'.pt-anchors button[data-step="{derivation}"]').click()
+    check_previews(split, derivation)
     expect(q(".pt-story")).to_contain_text("Different rule or direct premises")
+    q(".pt-split-evidence button").click()
+    check_previews(split, split)
     with page.expect_download() as file:
         q(".xp-strip button").click()
     actual=json.loads(file.value.path().read_text(encoding="utf8"))
-    expected=batch["pairs"][0]
     for key in ("first_divergence","first_exact_divergence","inference","audit","same","exact_same",
                 "count","unpaired","proof_overlap","jaccard"):
         assert actual[key]==expected[key],key
